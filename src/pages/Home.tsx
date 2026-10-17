@@ -14,9 +14,11 @@ import { useGroup } from '../groups/context';
 import { groupTagline } from '../groups/config';
 import { useMyProfile } from '../lib/useMyProfile';
 import JoinGroupButton from '../components/JoinGroupButton';
+import StudentDaySection from '../components/sections/StudentDaySection';
+import { useStudentDay } from '../lib/studentDay';
+import { CalendarDays } from 'lucide-react';
 
 // Tudo abaixo da dobra sai do bundle inicial e só é montado depois do carregamento (ou na primeira interação): o hero pinta primeiro.
-const StudentDaySection = lazy(() => import('../components/sections/StudentDaySection'));
 const GroupAboutSection = lazy(() => import('../components/sections/GroupAboutSection'));
 const EventsHighlightSection = lazy(() => import('../components/sections/EventsHighlightSection'));
 const ExploreSection = lazy(() => import('../components/sections/ExploreSection'));
@@ -32,6 +34,8 @@ const Home: React.FC = () => {
   const h = t.home;
   const { group } = useGroup();
   const { role, loggedIn, ready } = useMyProfile();
+  // Student Community Day do grupo (próximo, já cadastrado no painel): destaque logo abaixo da abertura
+  const scd = useStudentDay(group.id);
   const tagline = groupTagline(group, lang) || h.heroTagline;
 
   return (
@@ -75,6 +79,23 @@ const Home: React.FC = () => {
           <Link to="/eventos" className="gbtn gbtn-line w-full">{h.heroEvents} <ArrowRight size={18} /></Link>
         </Cell>
 
+        {/* Aviso do Student Community Day já no topo, levando ao destaque completo logo abaixo */}
+        {scd && (
+          <>
+            <Spacer />
+            <Cell c={[1, 2, 3]} s={[8, 12, 10]} rows={1} reveal={0.55}>
+              <a href="#student-community-day" className="gbtn w-full !justify-start gap-3 bg-magenta text-ink hover:brightness-110">
+                <CalendarDays size={18} className="shrink-0" />
+                <span className="truncate">
+                  {h.scdTitle} · {new Intl.DateTimeFormat(t.locale, { day: '2-digit', month: 'short' }).format(scd.when)}
+                  {scd.daysLeft > 0 && <span className="opacity-75"> · {h.scdCountdown} {scd.daysLeft} {h.scdDays}</span>}
+                </span>
+                <ArrowRight size={18} className="shrink-0 ml-auto rotate-90" />
+              </a>
+            </Cell>
+          </>
+        )}
+
         {/* Escadinha de blocos, como nos criativos do kit */}
         <Block x={[0, 13, 18]} y={[0, 1, 2]} w={[0, 3, 4]} h={[0, 3, 4]} show={[false, true, true]} delay={0.3} className="bg-magenta" />
         <Block x={[0, 12, 17]} y={[0, 4, 6]} w={1} h={1} show={[false, true, true]} delay={0.45} className="bg-magenta" />
@@ -83,14 +104,14 @@ const Home: React.FC = () => {
         <Block x={[6, 14, 0]} y={[1, 1, 0]} w={[2, 1, 0]} h={[2, 1, 0]} show={[true, true, false]} fromBottom delay={0.3} className="bg-magenta" />
         <Block x={[5, 15, 0]} y={0} w={1} h={1} show={[true, true, false]} fromBottom delay={0.45} className="bg-magenta" />
 
-        <a href="#o-que-e" aria-label={h.scrollDown} className="absolute bottom-[calc(var(--cell)*0.3)] left-1/2 -translate-x-1/2 text-muted hover:text-primary animate-bounce hidden md:block">
+        <a href={scd ? '#student-community-day' : '#o-grupo'} aria-label={h.scrollDown} className="absolute bottom-[calc(var(--cell)*0.3)] left-1/2 -translate-x-1/2 text-muted hover:text-primary animate-bounce hidden md:block">
           <ArrowRight size={20} className="rotate-90" />
         </a>
       </GridSection>
 
       <Marquee items={h.marquee} />
+      <StudentDaySection scd={scd} />
       <BelowFold>
-        <StudentDaySection />
         <GroupAboutSection compact />
         <EventsHighlightSection />
         <ExploreSection />

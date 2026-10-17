@@ -6,7 +6,7 @@ import CellFlashes from '../anim/CellFlashes';
 import SbgIcon from '../SbgIcon';
 import { useI18n } from '../../i18n/context';
 import { safeUrl } from '../../lib/safeUrl';
-import { useStudentDay } from '../../lib/studentDay';
+import { useStudentDay, type StudentDay } from '../../lib/studentDay';
 import { useGroup } from '../../groups/context';
 
 const px = 'px-[calc(var(--cell)*0.3)]';
@@ -31,11 +31,13 @@ function useCountdown(target: Date | null) {
 
 // Destaque do AWS Student Community Day. Aparece quando há um evento do tipo "Student Community
 // Day" cadastrado no painel (próximo, ainda não realizado); ver lib/studentDay.ts.
-const StudentDaySection = () => {
+// `scd`: quando a página já buscou o destaque (Home do grupo), evita buscar de novo.
+const StudentDaySection = ({ scd: given }: { scd?: StudentDay | null }) => {
   const { t } = useI18n();
   const h = t.home;
   const { group } = useGroup();
-  const scd = useStudentDay(group.id);
+  const fetched = useStudentDay(given === undefined ? group.id : null);
+  const scd = given === undefined ? fetched : given;
   const countdown = useCountdown(scd?.hasDay ? scd.when : null);
   if (!scd) return null;
 

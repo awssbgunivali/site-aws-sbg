@@ -19,6 +19,8 @@ export interface StudentDay {
   callForPapersUrl: string;
   provisional: boolean;
   year: number;
+  /** Dias que faltam (calculado ao buscar) */
+  daysLeft: number;
 }
 
 interface ScdRow {
@@ -29,10 +31,12 @@ interface ScdRow {
   cfp_url: string | null;
 }
 
-export function useStudentDay(groupId: string) {
+/** groupId nulo = não busca (quem chama já tem o destaque em mãos) */
+export function useStudentDay(groupId: string | null) {
   const [data, setData] = useState<StudentDay | null>(null);
 
   useEffect(() => {
+    if (!groupId) return undefined;
     let cancelled = false;
     supabase
       .from('events')
@@ -56,6 +60,7 @@ export function useStudentDay(groupId: string) {
           callForPapersUrl: next.cfp_url ?? '',
           provisional: false,
           year: when.getFullYear(),
+          daysLeft: Math.max(0, Math.ceil((when.getTime() - Date.now()) / 86_400_000)),
         });
       });
     return () => { cancelled = true; };
