@@ -1,0 +1,16 @@
+# docker compose up -d --build   → http://localhost:8080
+# As variáveis vêm do .env (mesmos nomes do exemple.env).
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?defina VITE_SUPABASE_URL no .env}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:?defina VITE_SUPABASE_PUBLISHABLE_KEY no .env}
+        VITE_AUTH_COOKIE_DOMAIN: ${VITE_AUTH_COOKIE_DOMAIN:-}
+        VITE_PLATFORM_NAME: ${VITE_PLATFORM_NAME:-}
+        VITE_PLATFORM_REGION: ${VITE_PLATFORM_REGION:-}
+    image: site-aws-sbg:latest
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"

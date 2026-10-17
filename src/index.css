@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+/*
+ * Design system AWS Builder Center / AWS Student Builder Group.
+ * Tudo é montado sobre uma grade de células quadradas (--cell). Colunas:
+ * 8 no celular, 16 a partir de 768px e 24 a partir de 1280px. O tamanho
+ * exato da célula é calculado em JS (GridProvider); os valores abaixo
+ * são só o fallback do primeiro paint.
+ */
+@theme {
+  --font-sans: "Amazon Ember Display", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Amazon Ember Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Paleta oficial do kit */
+  --color-ink: #161d26;
+  --color-ink-2: #1d2631;
+  --color-line: #2f3742;
+  --color-slate: #656871;
+  --color-mist: #dedee3;
+  --color-paper: #ffffff;
+  --color-primary: #ad5cff;
+  --color-primary-strong: #7300e5;
+  --color-magenta: #ff57e9;
+  --color-magenta-strong: #d600ba;
+  --color-mint: #00e582;
+  --color-mint-strong: #008559;
+  --color-sky: #42b4ff;
+  --color-sky-strong: #006ce0;
+  --color-orange: #ff9900;
+  --color-orange-strong: #d14600;
+  --color-muted-foreground: #a3a8b3;
+
+  --radius-none: 0;
+}
+
+:root {
+  --cols: 8;
+  --cell: calc(100vw / 8);
+}
+@media (min-width: 768px) {
+  :root { --cols: 16; --cell: calc(100vw / 16); }
+}
+@media (min-width: 1280px) {
+  :root { --cols: 24; --cell: calc(100vw / 24); }
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+/* Telas grandes: células de ~70-80px pedem texto um pouco maior */
+@media (min-width: 1600px) {
+  html { font-size: 17px; }
+}
+@media (min-width: 1900px) {
+  html { font-size: 18px; }
+}
+
+body {
+  background-color: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-magenta);
+  color: var(--color-ink);
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+@layer components {
+/* ---------- Temas de seção ---------- */
+.t-dark  { --bg: #161d26; --bg-hover: #1d2631; --fg: #ffffff; --muted: #a3a8b3; --line: #2f3742; }
+.t-light { --bg: #ffffff; --bg-hover: #f6f6f8; --fg: #161d26; --muted: #656871; --line: #dedee3; }
+.t-pink  { --bg: #ff57e9; --bg-hover: #ff6fec; --fg: #161d26; --muted: #3b2440; --line: #e04ecd; }
+.t-green { --bg: #00e582; --bg-hover: #1aea90; --fg: #161d26; --muted: #17402f; --line: #00c872; }
+.t-sky   { --bg: #42b4ff; --bg-hover: #5bbeff; --fg: #161d26; --muted: #183a55; --line: #3a9fe2; }
+.t-orange { --bg: #ff9900; --bg-hover: #ffa71a; --fg: #161d26; --muted: #4a3310; --line: #e08a00; }
+
+.t-dark, .t-light, .t-pink, .t-green, .t-sky, .t-orange {
+  color: var(--fg);
+}
+
+/* ---------- Grade ---------- */
+.grid-lines {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
+
+.gsec {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: auto;
+  --pt: var(--pt-sm);
+  --pb: var(--pb-sm);
+  padding-top: calc(var(--cell) * var(--pt));
+  padding-bottom: calc(var(--cell) * var(--pb));
+}
+
+.gcell {
+  position: relative;
+  min-width: 0;
+  --c: var(--c-sm);
+  --s: var(--s-sm);
+  --d: var(--d-sm);
+  grid-column: var(--c) / span var(--s);
+  display: var(--d);
+}
+
+.gcell-fixed {
+  --h: var(--h-sm);
+}
+
+.gblk {
+  position: absolute;
+  --x: var(--x-sm);
+  --y: var(--y-sm);
+  --w: var(--w-sm);
+  --h: var(--h-sm);
+  --d: var(--d-sm);
+  display: var(--d);
+  left: calc(var(--cell) * var(--x));
+  top: calc(var(--cell) * var(--y));
+  width: calc(var(--cell) * var(--w));
+  height: calc(var(--cell) * var(--h));
+  pointer-events: none;
+}
+.gblk.from-bottom {
+  top: auto;
+  bottom: calc(var(--cell) * var(--y));
+}
+
+@media (min-width: 768px) {
+  .gsec { --pt: var(--pt-md); --pb: var(--pb-md); }
+  .gcell { --c: var(--c-md); --s: var(--s-md); --d: var(--d-md); }
+  .gcell-fixed { --h: var(--h-md); }
+  .gblk { --x: var(--x-md); --y: var(--y-md); --w: var(--w-md); --h: var(--h-md); --d: var(--d-md); }
+}
+@media (min-width: 1280px) {
+  .gsec { --pt: var(--pt-lg); --pb: var(--pb-lg); }
+  .gcell { --c: var(--c-lg); --s: var(--s-lg); --d: var(--d-lg); }
+  .gcell-fixed { --h: var(--h-lg); }
+  .gblk { --x: var(--x-lg); --y: var(--y-lg); --w: var(--w-lg); --h: var(--h-lg); --d: var(--d-lg); }
+}
+
+/*
+ * Painel = células mescladas: cobre as linhas internas e desenha só as
+ * bordas esquerda/superior, que caem exatamente em cima das linhas da grade
+ * (a direita/inferior já são desenhadas pela célula vizinha).
+ */
+/*
+ * O fundo do painel não pinta o último 1px da direita e de baixo (imagem de fundo 1px menor, sem mexer no
+ * tamanho da caixa): em telas com célula fracionada (ex.: 1500px / 24 = 62,5px) ele cobria metade da linha da
+ * grade ali, que parecia mais fina que as outras.
+ */
+.panel {
+  /* Cor do fundo: --panel-fill (ex.: destaque ao abrir/passar o mouse), senão a da seção */
+  background-image: linear-gradient(var(--panel-fill, var(--bg)), var(--panel-fill, var(--bg)));
+  background-size: calc(100% - 1px) calc(100% - 1px);
+  background-repeat: no-repeat;
+  box-shadow: inset 1px 1px 0 var(--line);
+}
+/* Item que ocupa N colunas de uma grade interna, N por breakpoint (--span-sm/md/lg) */
+.gspan { grid-column: span var(--span-sm); }
+@media (min-width: 768px) { .gspan { grid-column: span var(--span-md); } }
+@media (min-width: 1280px) { .gspan { grid-column: span var(--span-lg); } }
+
+.panel-hover {
+  transition: background-color 0.15s;
+}
+.panel-hover:hover {
+  --panel-fill: var(--bg-hover);
+}
+
+/* Célula de 1x1 usada como botão/ícone */
+.cell-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+/* ---------- Tipografia ---------- */
+.display {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: calc(var(--cell) * 0.72);
+  line-height: var(--cell);
+}
+.display-xl {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: calc(var(--cell) * 0.78);
+  line-height: var(--cell);
+}
+@media (min-width: 768px) {
+  .display-xl { font-size: calc(var(--cell) * 1.1); line-height: calc(var(--cell) * 1.5); }
+}
+@media (min-width: 1280px) {
+  .display-xl { font-size: calc(var(--cell) * 1.25); line-height: calc(var(--cell) * 1.5); }
+}
+.title {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.text-muted {
+  color: var(--muted);
+}
+
+}
+
+@layer components {
+  /* Botão em bloco: altura de exatamente uma célula */
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: var(--cell);
+    padding: 0 calc(var(--cell) * 0.35);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .gbtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .gbtn-primary { background: var(--color-primary); color: var(--color-ink); }
+  .gbtn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-primary) 80%, white); }
+  .gbtn-ink { background: var(--color-ink); color: #fff; }
+  .gbtn-ink:hover:not(:disabled) { background: #232d39; }
+  .gbtn-paper { background: #fff; color: var(--color-ink); }
+  .gbtn-paper:hover:not(:disabled) { background: var(--color-mist); }
+  .gbtn-line { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+  .gbtn-line:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--fg); }
+  .gbtn-danger { background: #d92d20; color: #fff; }
+  .gbtn-danger:hover:not(:disabled) { background: #f04438; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .field {
+    width: 100%;
+    min-height: var(--cell);
+    padding: 0.6rem calc(var(--cell) * 0.3);
+    background-color: var(--bg);
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--line);
+    outline: none;
+    transition: box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  .field:focus {
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+  }
+  .field:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  /* Caixa solta (modais, dropdowns) fora do fluxo da grade */
+  .card {
+    background-color: var(--bg, #161d26);
+    border: 1px solid var(--line, #2f3742);
+  }
+}
+
+/* Progresso da notificação */
+[data-sonner-toast] [data-progress] {
+  background: var(--color-primary) !important;
+}
+
+/* Card que se enche com a cor de destaque no hover (estilo blocos do kit) */
+@layer components {
+  .accent-hover {
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .accent-hover:hover {
+    background-color: var(--accent);
+    --panel-fill: var(--accent); /* o .panel pinta o fundo por cima de background-color */
+    color: var(--color-ink);
+  }
+  .accent-hover:hover .text-muted {
+    color: var(--color-ink);
+  }
+  /* Ícone na cor de destaque; no hover vira um quadrado escuro para não sumir no fundo da mesma cor */
+  .accent-icon {
+    color: var(--accent);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .accent-hover:hover .accent-icon {
+    background-color: var(--color-ink);
+    color: var(--accent);
+  }
+}
+
+/* ---------- Animações ---------- */
+@layer components {
+  .type-cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.82em;
+    margin-right: -0.5em;
+    margin-left: 0.04em;
+    vertical-align: -0.06em;
+    background: var(--color-primary);
+  }
+  .type-cursor-blink {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .shimmer {
+    background-size: 220% 220%;
+    animation: shimmer 6s ease-in-out infinite alternate;
+  }
+
+  /* Setinha dos botões anda um pouco no hover */
+  .gbtn > svg:last-child {
+    transition: transform 0.2s;
+  }
+  .gbtn:hover:not(:disabled) > svg:last-child {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes shimmer {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .shimmer,
+  .type-cursor-blink {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Título dos cards do mural: roxo claro no fundo escuro, roxo escuro no fundo claro */
+@layer components {
+  .wall-headline { color: var(--color-primary-strong); }
+  .t-dark .wall-headline { color: var(--color-primary); }
+}

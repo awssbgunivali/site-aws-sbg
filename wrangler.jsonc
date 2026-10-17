@@ -1,0 +1,22 @@
+// Deploy do site na Cloudflare (Worker + Static Assets).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Precisa ser o MESMO nome do Worker criado no painel da Cloudflare
+  "name": "site-aws-sbg",
+  "compatibility_date": "2026-09-28",
+  // Worker na frente dos arquivos: prévia de link por grupo, sitemap.xml e domínio próprio dos grupos (worker/index.js)
+  "main": "worker/index.js",
+  "vars": {
+    // As mesmas chaves PÚBLICAS do site (VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY). Vazias = só arquivos estáticos.
+    "SUPABASE_URL": "",
+    "SUPABASE_PUBLISHABLE_KEY": ""
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // SPA (React Router): /login, /<grupo> etc. devolvem o index.html em vez de 404
+    "not_found_handling": "single-page-application",
+    // O Worker só roda nas páginas; arquivos do build (js, css, fontes) vão direto
+    "run_worker_first": ["/*", "!/assets/*"]
+  }
+}
