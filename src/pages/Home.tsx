@@ -16,7 +16,6 @@ import { useMyProfile } from '../lib/useMyProfile';
 import JoinGroupButton from '../components/JoinGroupButton';
 import StudentDaySection from '../components/sections/StudentDaySection';
 import { useStudentDay } from '../lib/studentDay';
-import { CalendarDays } from 'lucide-react';
 
 // Tudo abaixo da dobra sai do bundle inicial e só é montado depois do carregamento (ou na primeira interação): o hero pinta primeiro.
 const GroupAboutSection = lazy(() => import('../components/sections/GroupAboutSection'));
@@ -34,7 +33,7 @@ const Home: React.FC = () => {
   const h = t.home;
   const { group } = useGroup();
   const { role, loggedIn, ready } = useMyProfile();
-  // Student Community Day do grupo (próximo, já cadastrado no painel): destaque logo abaixo da abertura
+  // Student Community Day do grupo (próximo, já cadastrado no painel): seção logo abaixo da abertura
   const scd = useStudentDay(group.id);
   const tagline = groupTagline(group, lang) || h.heroTagline;
 
@@ -79,22 +78,6 @@ const Home: React.FC = () => {
           <Link to="/eventos" className="gbtn gbtn-line w-full">{h.heroEvents} <ArrowRight size={18} /></Link>
         </Cell>
 
-        {/* Aviso do Student Community Day já no topo, levando ao destaque completo logo abaixo */}
-        {scd && (
-          <>
-            <Spacer />
-            <Cell c={[1, 2, 3]} s={[8, 12, 10]} rows={1} reveal={0.55}>
-              <a href="#student-community-day" className="gbtn w-full !justify-start gap-3 bg-magenta text-ink hover:brightness-110">
-                <CalendarDays size={18} className="shrink-0" />
-                <span className="truncate">
-                  {h.scdTitle} · {new Intl.DateTimeFormat(t.locale, { day: '2-digit', month: 'short' }).format(scd.when)}
-                  {scd.daysLeft > 0 && <span className="opacity-75"> · {h.scdCountdown} {scd.daysLeft} {h.scdDays}</span>}
-                </span>
-                <ArrowRight size={18} className="shrink-0 ml-auto rotate-90" />
-              </a>
-            </Cell>
-          </>
-        )}
 
         {/* Escadinha de blocos, como nos criativos do kit */}
         <Block x={[0, 13, 18]} y={[0, 1, 2]} w={[0, 3, 4]} h={[0, 3, 4]} show={[false, true, true]} delay={0.3} className="bg-magenta" />

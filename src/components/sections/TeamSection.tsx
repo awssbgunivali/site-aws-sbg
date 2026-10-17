@@ -9,7 +9,7 @@ import { fmt, useI18n } from '../../i18n/context';
 import { asset, pick } from '../../i18n/localized';
 import { type TeamMember, type TeamYear } from '../../data/community';
 import { useGroup } from '../../groups/context';
-import { fetchHiddenTeamYears, fetchTeamProfiles, fetchTeamRows, rowsToYears } from '../../lib/team';
+import { fetchGroupLeader, fetchHiddenTeamYears, fetchTeamProfiles, fetchTeamRows, rowsToYears, withGroupLeader } from '../../lib/team';
 import CertBadges from '../CertBadges';
 import { SHOW_PLACEHOLDERS } from '../../data/community';
 
@@ -75,10 +75,12 @@ const TeamSection = ({ intro = true }: { intro?: boolean }) => {
   useEffect(() => {
     // A Equipe e os perfis vinculados (foto, bio, redes e certificações atuais) chegam juntos
     // Gestão oculta: o banco já esconde do público; a equipe logada também não a vê aqui (só no painel)
-    Promise.all([fetchTeamRows(group.id), fetchTeamProfiles(group.id), fetchHiddenTeamYears(group.id)])
-      .then(([rows, profiles, hidden]) => {
+    // O líder da gestão atual é o líder do grupo (cargo no grupo), sem cadastro manual
+    Promise.all([fetchTeamRows(group.id), fetchTeamProfiles(group.id), fetchHiddenTeamYears(group.id), fetchGroupLeader(group.id)])
+      .then(([rows, profiles, hidden, leader]) => {
+        const thisYear = new Date().getFullYear();
         const fromDb = rowsToYears(rows.filter((r) => !hidden.has(r.year)), profiles);
-        setYears(fromDb);
+        setYears(hidden.has(thisYear) ? fromDb : withGroupLeader(fromDb, leader, group.id, thisYear));
       })
       .catch(() => { /* sem banco: a seção fica vazia */ });
   }, [group.id]);

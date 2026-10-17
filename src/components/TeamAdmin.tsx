@@ -7,17 +7,14 @@ import { fmt, useI18n } from '../i18n/context';
 import { asset } from '../i18n/localized';
 import { useGroup } from '../groups/context';
 import { useGroupsText } from '../i18n/groups';
+import { RowText } from './grid/Rows';
 import { removePublicFile } from '../lib/storageCleanup';
-import { deleteTeamRow, fetchHiddenTeamYears, fetchProfiles, fetchTeamRows, saveTeamRow, setTeamYearHidden, uploadTeamPhoto, type ProfileRow, type TeamPrefill, type TeamRow, type TeamRowInput } from '../lib/team';
+import { ROLE_PRESETS, deleteTeamRow, fetchHiddenTeamYears, fetchProfiles, fetchTeamRows, saveTeamRow, setTeamYearHidden, uploadTeamPhoto, type ProfileRow, type TeamPrefill, type TeamRow, type TeamRowInput } from '../lib/team';
 
 const px = 'px-[calc(var(--cell)*0.3)]';
 
 /** Cargos prontos, já nos 3 idiomas (o texto vem de i18n/groups.ts); 'custom' = o líder escreve */
 type RoleKey = 'leader' | 'core' | 'custom';
-const ROLE_PRESETS = {
-  leader: { pt: 'Líder do grupo', en: 'Group Leader', es: 'Líder del grupo' },
-  core: { pt: 'Core team', en: 'Core team', es: 'Core team' },
-} as const;
 const roleKeyOf = (r: TeamRow): RoleKey => (r.role?.pt === ROLE_PRESETS.leader.pt ? 'leader' : r.role?.pt === ROLE_PRESETS.core.pt ? 'core' : r.role?.pt ? 'custom' : r.is_leader ? 'leader' : 'core');
 
 type Form = {
@@ -107,7 +104,7 @@ const TeamAdmin = ({ prefill, onPrefillHandled }: TeamAdminProps) => {
     if (!prefill) return;
     setPhotoFile(null);
     // Vem de um membro: já fica vinculado ao perfil; o cargo é escolhido aqui (líder ou core team)
-    setEditing({ form: { ...emptyForm(year), ...prefill, rolePt: '', roleKey: prefill.is_leader ? 'leader' : 'core' } });
+    setEditing({ form: { ...emptyForm(year), ...prefill, rolePt: '', roleKey: prefill.is_leader && year !== new Date().getFullYear() ? 'leader' : 'core' } });
     onPrefillHandled?.();
     // Só quando o pai manda um novo pré-preenchimento; "year" mudar sozinho não deve reabrir o form
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -129,6 +126,10 @@ const TeamAdmin = ({ prefill, onPrefillHandled }: TeamAdminProps) => {
 
   const years = useMemo(() => [...new Set([...rows.map((r) => r.year), year])].sort((a, b) => b - a), [rows, year]);
   const ofYear = rows.filter((r) => r.year === year);
+  // Gestão atual: o líder é o líder do grupo (cargo no grupo), mostrado automaticamente
+  const currentYear = new Date().getFullYear();
+  const isCurrent = year === currentYear;
+  const groupLeader = profiles.find((x) => !x.pending && x.role === 'leader');
 
   const yearHidden = hiddenYears.has(year);
 
@@ -260,7 +261,22 @@ const TeamAdmin = ({ prefill, onPrefillHandled }: TeamAdminProps) => {
         </SnapBox>
       )}
 
-      {ofYear.length === 0 ? (
+      {isCurrent && (
+        <div className="flex items-stretch min-h-[var(--cell)] bg-mist/50 shadow-[inset_0_-1px_0_var(--line)]">
+          <span className="w-[var(--cell)] shrink-0 bg-mist overflow-hidden">
+            {groupLeader?.avatar_url && <img src={asset(groupLeader.avatar_url)} alt="" className="w-full h-full object-cover" />}
+          </span>
+          <RowText>
+            <p className="title !text-sm sm:!text-base truncate">
+              {groupLeader ? groupLeader.full_name || groupLeader.email : tt.noLeader}
+              <span className="badge bg-primary text-ink ml-2 align-middle">{ta.leaderTag}</span>
+              <span className="badge bg-ink text-white ml-1 align-middle">{tt.autoLeader}</span>
+            </p>
+            <p className="text-xs text-muted">{tt.autoLeaderHint}</p>
+          </RowText>
+        </div>
+      )}
+      {ofYear.length === 0 && !isCurrent ? (
         <SnapBox className={`${px} py-[calc(var(--cell)*0.3)]`}><p className="text-sm text-muted">{ta.empty}</p></SnapBox>
       ) : (
         ofYear.map((row, i) => (
@@ -274,6 +290,7 @@ const TeamAdmin = ({ prefill, onPrefillHandled }: TeamAdminProps) => {
             <div className={`flex-1 min-w-0 self-center ${px} py-2`}>
               <p className="title !text-sm sm:!text-base truncate">
                 {row.name} {row.is_leader && <span className="badge bg-primary text-ink ml-2 align-middle">{ta.leaderTag}</span>}
+                {row.is_leader && isCurrent && <span className="block text-xs text-muted font-normal mt-0.5">{tt.ignored}</span>}
                 {row.profile_id && <Link2 size={13} className="inline ml-2 align-middle text-primary-strong" aria-label={ta.linked} />}
               </p>
               <p className="text-xs text-muted truncate">{row.role?.pt}</p>
@@ -344,7 +361,7 @@ const TeamAdmin = ({ prefill, onPrefillHandled }: TeamAdminProps) => {
                 <div className="md:col-span-2">
                   <label htmlFor="team-roleKey" className="field-label">{tt.roleLabel}</label>
                   <select id="team-roleKey" value={editing.form.roleKey} onChange={(e) => set('roleKey', e.target.value as RoleKey)} className="field">
-                    <option value="leader">{tt.roleLeader}</option>
+                    {editing.form.year !== currentYear && <option value="leader">{tt.roleLeader}</option>}
                     <option value="core">{tt.roleCore}</option>
                     <option value="custom">{tt.roleCustom}</option>
                   </select>

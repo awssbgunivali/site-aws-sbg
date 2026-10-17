@@ -62,6 +62,10 @@ const pt = {
     linkedInfo: 'Nome, foto, bio, certificações e redes vêm do perfil de {name} e se atualizam sozinhos.',
     pickMember: 'Escolha um membro do grupo',
     manualHint: 'Sem vínculo, preencha os dados à mão.',
+    autoLeader: 'Automático',
+    autoLeaderHint: 'Na gestão atual, o líder é sempre quem é o líder do grupo. Para trocar, o administrador da plataforma muda o líder do grupo.',
+    noLeader: 'O grupo ainda não tem líder com conta.',
+    ignored: 'Não aparece: na gestão atual, o líder vem do grupo',
   },
   email: {
     title: 'Envio de e-mail do grupo',
@@ -370,6 +374,10 @@ const en: GroupsText = {
     linkedInfo: 'Name, photo, bio, certifications and socials come from {name}’s profile and update on their own.',
     pickMember: 'Pick a group member',
     manualHint: 'Without a link, fill in the details by hand.',
+    autoLeader: 'Automatic',
+    autoLeaderHint: 'In the current term, the leader is always the group leader. To change it, the platform administrator changes the group leader.',
+    noLeader: 'The group has no leader with an account yet.',
+    ignored: 'Not shown: in the current term, the leader comes from the group',
   },
   email: {
     title: 'Group email sending',
@@ -676,6 +684,10 @@ const es: GroupsText = {
     linkedInfo: 'Nombre, foto, bio, certificaciones y redes vienen del perfil de {name} y se actualizan solos.',
     pickMember: 'Elige un miembro del grupo',
     manualHint: 'Sin vínculo, completa los datos a mano.',
+    autoLeader: 'Automático',
+    autoLeaderHint: 'En la gestión actual, el líder es siempre el líder del grupo. Para cambiarlo, el administrador de la plataforma cambia el líder del grupo.',
+    noLeader: 'El grupo aún no tiene líder con cuenta.',
+    ignored: 'No aparece: en la gestión actual, el líder viene del grupo',
   },
   email: {
     title: 'Envío de correo del grupo',

@@ -79,6 +79,38 @@ export const toMember = (row: TeamRow, profile?: TeamProfile): TeamMember => {
 };
 
 /** Perfis vinculados à Equipe; se a função não existir ou falhar, a Equipe usa só os dados dela */
+/** Cargos prontos da Equipe, nos 3 idiomas */
+export const ROLE_PRESETS = {
+  leader: { pt: 'Líder do grupo', en: 'Group Leader', es: 'Líder del grupo' },
+  core: { pt: 'Core team', en: 'Core team', es: 'Core team' },
+} as const;
+
+/** Perfil público de quem é o líder do grupo agora (null se o grupo ainda não tem líder com conta) */
+export async function fetchGroupLeader(groupId: string): Promise<TeamProfile | null> {
+  const { data, error } = await supabase.rpc('get_group_leader', { g: groupId });
+  if (error) return null;
+  return ((data ?? []) as TeamProfile[])[0] ?? null;
+}
+
+/**
+ * A gestão do ano atual sempre mostra como líder quem é o líder do grupo (cargo no grupo), sem cadastro manual.
+ * Gestões passadas continuam como foram registradas (histórico).
+ */
+export function withGroupLeader(years: TeamYear[], leader: TeamProfile | null, groupId: string, currentYear: number): TeamYear[] {
+  if (!leader) return years;
+  const row: TeamRow = {
+    id: `leader-${leader.id}`, group_id: groupId, year: currentYear, is_leader: true, name: leader.full_name ?? '',
+    role: { ...ROLE_PRESETS.leader }, bio: null, photo_url: null, certifications: [], linkedin: null, github: null,
+    builder_center: null, sort_order: 0, profile_id: leader.id,
+  };
+  const member = toMember(row, leader);
+  const current = years.find((y) => y.year === currentYear);
+  const next = current
+    ? years.map((y) => (y.year === currentYear ? { ...y, leader: member, core: y.core.filter((c) => c.name !== member.name) } : y))
+    : [...years, { year: currentYear, leader: member, core: [] }];
+  return next.sort((a, b) => b.year - a.year);
+}
+
 export async function fetchTeamProfiles(groupId: string): Promise<TeamProfiles> {
   const { data, error } = await supabase.rpc('get_team_profiles', { g: groupId });
   if (error) return new Map();

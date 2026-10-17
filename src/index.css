@@ -263,9 +263,9 @@ button:hover {
   .gbtn-paper:hover:not(:disabled) { background: var(--color-mist); }
   .gbtn-line { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
   .gbtn-line:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--fg); }
-  /* Botão numa fileira de células: só a linha vertical da grade à esquerda (sem borda em volta, que deslocava
-     o botão em relação aos vizinhos sem borda) */
-  .gbtn-cell { background: var(--bg); color: var(--fg); box-shadow: inset 1px 0 0 var(--line); }
+  /* Botão numa fileira de células: linhas da grade à esquerda e em cima (sem a de baixo/direita, que somava com
+     a do vizinho e deslocava o botão) */
+  .gbtn-cell { background: var(--bg); color: var(--fg); box-shadow: inset 1px 1px 0 var(--line); }
   .gbtn-cell:hover:not(:disabled) { background: var(--bg-hover); }
   .gbtn-danger { background: #d92d20; color: #fff; }
   .gbtn-danger:hover:not(:disabled) { background: #f04438; }
