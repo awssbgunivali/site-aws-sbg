@@ -208,7 +208,7 @@ const EventCard = ({
                 const img = <img src={sp.logo} alt={sp.name} loading="lazy" className="max-w-[78%] max-h-[70%] object-contain" />;
                 const cls = 'w-full h-full flex items-center justify-center';
                 return (
-                  <li key={sp.id} className="w-[calc(var(--cell)*2)] h-[var(--cell)] shadow-[inset_0_1px_0_var(--line),inset_-1px_0_0_var(--line)]" style={{ backgroundColor: sp.logoBg ?? '#ffffff' }}>
+                  <li key={sp.id} className="w-[calc(var(--cell)*2)] h-[var(--cell)] shadow-[inset_1px_1px_0_var(--line),inset_-1px_0_0_var(--line)]" style={{ backgroundColor: sp.logoBg ?? '#ffffff' }}>
                     {href ? <a href={href} target="_blank" rel="noreferrer" title={sp.name} className={cls}>{img}</a> : <span title={sp.name} className={cls}>{img}</span>}
                   </li>
                 );
@@ -219,10 +219,10 @@ const EventCard = ({
         <div className="flex flex-col md:flex-row justify-end shadow-[inset_0_1px_0_var(--line)]">
           {!isPastEvent && (
             <>
-              <button type="button" onClick={() => downloadIcs(calendarEvent)} className="gbtn gbtn-line w-full md:w-[calc(var(--cell)*5)]">
+              <button type="button" onClick={() => downloadIcs(calendarEvent)} className="gbtn gbtn-cell w-full md:w-[calc(var(--cell)*5)]">
                 {a.addToCalendar} <CalendarPlus size={16} />
               </button>
-              <a href={googleCalendarUrl(calendarEvent)} target="_blank" rel="noreferrer" className="gbtn gbtn-line w-full md:w-[calc(var(--cell)*4)]">
+              <a href={googleCalendarUrl(calendarEvent)} target="_blank" rel="noreferrer" className="gbtn gbtn-cell w-full md:w-[calc(var(--cell)*4)]">
                 {a.googleCalendar} <ArrowUpRight size={16} />
               </a>
             </>
@@ -232,7 +232,7 @@ const EventCard = ({
               <>
                 {/* O vídeo costuma demorar a subir depois do evento, então nem sempre os dois links existem ao mesmo tempo */}
                 {meetupUrl && (
-                  <a href={meetupUrl} target="_blank" rel="noreferrer" className="gbtn gbtn-line w-full md:w-[calc(var(--cell)*5)]">
+                  <a href={meetupUrl} target="_blank" rel="noreferrer" className="gbtn gbtn-cell w-full md:w-[calc(var(--cell)*5)]">
                     {a.viewMeetup} <ArrowUpRight size={16} />
                   </a>
                 )}
@@ -247,7 +247,7 @@ const EventCard = ({
                 )}
               </>
             ) : (
-              <button disabled className="gbtn gbtn-line w-full md:w-[calc(var(--cell)*5)]">
+              <button disabled className="gbtn gbtn-cell w-full md:w-[calc(var(--cell)*5)]">
                 {a.finished}
               </button>
             )

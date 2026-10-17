@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, Plus, RotateCcw, Trash2, Wand2 } from 'lucide-react';
 import LocalizedField from './LocalizedField';
+import { FormCell, FormGrid } from './grid/FormGrid';
 import { useGroupsText } from '../i18n/groups';
 import type { LocalizedText } from '../groups/types';
 
@@ -37,57 +38,57 @@ const ProgramListEditor = ({ title, schema, items, onChange, defaults, max = 12 
   };
 
   return (
-    <details className="border border-[var(--line)]">
-      <summary className="cursor-pointer select-none px-3 py-2.5 flex items-center justify-between gap-3">
+    <details className="shadow-[inset_0_1px_0_var(--line)] group/list">
+      <summary className="cursor-pointer select-none h-[var(--cell)] px-[calc(var(--cell)*0.3)] flex items-center justify-between gap-3 hover:bg-[var(--bg-hover)]">
         <span className="text-sm font-medium">{title}</span>
         <span className="label !text-xs text-muted">{items.length ? p.items.replace('{n}', String(items.length)) : p.usingDefault}</span>
       </summary>
-      <div className="p-3 space-y-3 shadow-[inset_0_1px_0_var(--line)]">
+      <div className="flex shadow-[inset_0_1px_0_var(--line)]">
         {items.length === 0 ? (
-          <button type="button" onClick={() => onChange(defaults())} className="gbtn gbtn-line !justify-center"><Wand2 size={16} /> {p.loadDefaults}</button>
+          <button type="button" onClick={() => onChange(defaults())} className="gbtn gbtn-cell w-[calc(var(--cell)*6)] max-w-full"><span className="truncate">{p.loadDefaults}</span> <Wand2 size={16} /></button>
         ) : (
-          <button type="button" onClick={() => onChange([])} className="text-xs text-muted hover:text-magenta-strong inline-flex items-center gap-1"><RotateCcw size={12} /> {p.useDefaults}</button>
-        )}
-        {items.map((item, i) => (
-          <div key={i} className="border border-[var(--line)] p-3 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="label !text-xs text-muted">#{i + 1}</span>
-              <span className="flex">
-                <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={p.up} className="w-8 h-8 flex items-center justify-center disabled:opacity-30 hover:bg-[var(--bg-hover)]"><ArrowUp size={14} /></button>
-                <button type="button" disabled={i === items.length - 1} onClick={() => move(i, 1)} aria-label={p.down} className="w-8 h-8 flex items-center justify-center disabled:opacity-30 hover:bg-[var(--bg-hover)]"><ArrowDown size={14} /></button>
-                <button type="button" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label={p.remove} className="w-8 h-8 flex items-center justify-center text-muted hover:text-magenta-strong"><Trash2 size={14} /></button>
-              </span>
-            </div>
-            <div className="grid md:grid-cols-3 gap-3">
-              {schema.map((f) => {
-                const label = fields[f.key] ?? f.key;
-                if (f.kind === 'loc' || f.kind === 'locLong') {
-                  return (
-                    <div key={f.key} className="md:col-span-3">
-                      <LocalizedField label={label} value={asLoc(item[f.key])} onChange={(v) => set(i, f.key, v)} rows={f.kind === 'locLong' ? 3 : 0} max={f.kind === 'locLong' ? 800 : 160} />
-                    </div>
-                  );
-                }
-                return (
-                  <div key={f.key}>
-                    <label className="field-label">{label}</label>
-                    <input
-                      className="field"
-                      type={f.kind === 'number' ? 'number' : 'text'}
-                      maxLength={40}
-                      value={String(item[f.key] ?? '')}
-                      onChange={(e) => set(i, f.key, f.kind === 'number' ? Number(e.target.value) : e.target.value)}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-        {items.length > 0 && items.length < max && (
-          <button type="button" onClick={() => onChange([...items, emptyOf(schema)])} className="gbtn gbtn-line !justify-center"><Plus size={16} /> {p.add}</button>
+          <button type="button" onClick={() => onChange([])} className="gbtn gbtn-cell w-[calc(var(--cell)*5)] max-w-full"><span className="truncate">{p.useDefaults}</span> <RotateCcw size={16} /></button>
         )}
       </div>
+      {items.map((item, i) => (
+        <div key={i} className="shadow-[inset_0_1px_0_var(--line)]">
+          <div className="flex items-stretch h-[var(--cell)]">
+            <span className="flex-1 self-center px-[calc(var(--cell)*0.3)] label !text-xs text-muted">#{i + 1}</span>
+            <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={p.up} className="w-[var(--cell)] flex items-center justify-center shadow-[inset_1px_0_0_var(--line)] disabled:opacity-30 hover:bg-[var(--bg-hover)]"><ArrowUp size={14} /></button>
+            <button type="button" disabled={i === items.length - 1} onClick={() => move(i, 1)} aria-label={p.down} className="w-[var(--cell)] flex items-center justify-center shadow-[inset_1px_0_0_var(--line)] disabled:opacity-30 hover:bg-[var(--bg-hover)]"><ArrowDown size={14} /></button>
+            <button type="button" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label={p.remove} className="w-[var(--cell)] flex items-center justify-center text-muted shadow-[inset_1px_0_0_var(--line)] hover:text-magenta-strong"><Trash2 size={14} /></button>
+          </div>
+          <FormGrid>
+            {schema.map((f) => {
+              const label = fields[f.key] ?? f.key;
+              if (f.kind === 'loc' || f.kind === 'locLong') {
+                return (
+                  <FormCell key={f.key}>
+                    <LocalizedField label={label} value={asLoc(item[f.key])} onChange={(v) => set(i, f.key, v)} rows={f.kind === 'locLong' ? 3 : 0} max={f.kind === 'locLong' ? 800 : 160} />
+                  </FormCell>
+                );
+              }
+              return (
+                <FormCell key={f.key} span="quarter" label={label}>
+                  <input
+                    className="field"
+                    type={f.kind === 'number' ? 'number' : 'text'}
+                    maxLength={40}
+                    aria-label={label}
+                    value={String(item[f.key] ?? '')}
+                    onChange={(e) => set(i, f.key, f.kind === 'number' ? Number(e.target.value) : e.target.value)}
+                  />
+                </FormCell>
+              );
+            })}
+          </FormGrid>
+        </div>
+      ))}
+      {items.length > 0 && items.length < max && (
+        <div className="flex shadow-[inset_0_1px_0_var(--line)]">
+          <button type="button" onClick={() => onChange([...items, emptyOf(schema)])} className="gbtn gbtn-cell w-[calc(var(--cell)*3)]">{p.add} <Plus size={16} /></button>
+        </div>
+      )}
     </details>
   );
 };

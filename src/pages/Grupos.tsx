@@ -113,7 +113,7 @@ const Grupos = () => {
                   loggedIn={ready ? loggedIn : null}
                   isMember={mine.has(g.id)}
                   onJoined={() => setMine((s) => new Set(s).add(g.id))}
-                  className="gbtn gbtn-line w-full !text-xs sm:!text-sm"
+                  className="gbtn gbtn-cell w-full !text-xs sm:!text-sm"
                 >
                   {j.action} <ArrowRight size={16} />
                 </JoinGroupButton>

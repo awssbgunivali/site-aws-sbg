@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Link2, Loader2, Pencil, Plus, Save, Trash2, X } from 'lucide-react';
-import { Cell, SnapBox } from './grid/Grid';
+import { Cell } from './grid/Grid';
+import { FormCell, FormGrid } from './grid/FormGrid';
+import { PanelNote, RowLabel, RowText } from './grid/Rows';
 import LocalizedField from './LocalizedField';
 import { useI18n } from '../i18n/context';
 import { useGroupsText } from '../i18n/groups';
@@ -79,53 +81,53 @@ const StaffLinksAdmin = () => {
 
   return (
     <Cell c={[1, 2, 3]} s={[8, 14, 20]} panel>
-      <div className="flex items-stretch min-h-[var(--cell)] shadow-[inset_0_-1px_0_var(--line)]">
+      <div className="flex items-stretch h-[var(--cell)] shadow-[inset_0_-1px_0_var(--line)]">
         <span className="w-[var(--cell)] shrink-0 flex items-center justify-center text-primary-strong shadow-[inset_-1px_0_0_var(--line)]"><Link2 size={18} /></span>
         <h3 className={`title flex-1 self-center ${px}`}>{l.title}</h3>
-        <button type="button" onClick={() => open()} className="gbtn gbtn-primary"><span className="hidden sm:inline">{l.add}</span> <Plus size={16} /></button>
+        <button type="button" onClick={() => open()} className="gbtn gbtn-primary w-[var(--cell)] sm:w-[calc(var(--cell)*3)] !px-0 sm:!px-[calc(var(--cell)*0.35)] !justify-center sm:!justify-between">
+          <span className="hidden sm:inline">{l.add}</span> <Plus size={16} />
+        </button>
       </div>
-      <SnapBox className={`${px} py-3`}><p className="text-xs text-muted">{l.adminHint}</p></SnapBox>
+      <PanelNote>{l.adminHint}</PanelNote>
 
       {editing && (
-        <form onSubmit={save} className="shadow-[inset_0_1px_0_var(--line)] bg-mist/40">
-          <SnapBox className={`${px} py-4 space-y-4`}>
-            <p className="title !text-base">{editing.id ? l.edit : l.add}</p>
-            <LocalizedField label={l.fieldTitle} value={editing.form.title} onChange={(v) => set({ title: v })} max={120} />
-            <div>
-              <label htmlFor="sl-url" className="field-label">{l.fieldUrl}</label>
+        <form onSubmit={save} className="shadow-[inset_0_1px_0_var(--line)]">
+          <FormGrid>
+            <FormCell>
+              <LocalizedField label={l.fieldTitle} value={editing.form.title} onChange={(v) => set({ title: v })} max={120} />
+            </FormCell>
+            <FormCell label={l.fieldUrl} htmlFor="sl-url">
               <input id="sl-url" required inputMode="url" className="field" placeholder="https://…" maxLength={500} value={editing.form.url} onChange={(e) => set({ url: e.target.value })} />
-            </div>
-            <LocalizedField label={l.fieldDescription} value={editing.form.description} onChange={(v) => set({ description: v })} rows={2} max={300} />
-            <div className="grid md:grid-cols-[1fr_8rem] gap-4">
-              <div>
-                <label htmlFor="sl-cat" className="field-label">{l.fieldCategory}</label>
-                <input id="sl-cat" list="sl-cats" className="field" placeholder={l.categoryPh} maxLength={60} value={editing.form.category} onChange={(e) => set({ category: e.target.value })} />
-                <datalist id="sl-cats">{categories.map((c) => <option key={c} value={c} />)}</datalist>
-              </div>
-              <div>
-                <label htmlFor="sl-order" className="field-label">{l.fieldOrder}</label>
-                <input id="sl-order" type="number" className="field" value={editing.form.sort_order} onChange={(e) => set({ sort_order: Number(e.target.value) })} />
-              </div>
-            </div>
-          </SnapBox>
-          <div className="grid grid-cols-[auto_1fr] shadow-[inset_0_1px_0_var(--line)]">
-            <button type="button" onClick={() => setEditing(null)} className="gbtn gbtn-line"><X size={16} /> {l.cancel}</button>
-            <button type="submit" disabled={saving} className="gbtn gbtn-primary w-full">{saving ? <Loader2 size={16} className="animate-spin" /> : <>{l.save} <Save size={16} /></>}</button>
+            </FormCell>
+            <FormCell>
+              <LocalizedField label={l.fieldDescription} value={editing.form.description} onChange={(v) => set({ description: v })} rows={2} max={300} />
+            </FormCell>
+            <FormCell span="threeQuarters" label={l.fieldCategory} htmlFor="sl-cat">
+              <input id="sl-cat" list="sl-cats" className="field" placeholder={l.categoryPh} maxLength={60} value={editing.form.category} onChange={(e) => set({ category: e.target.value })} />
+              <datalist id="sl-cats">{categories.map((c) => <option key={c} value={c} />)}</datalist>
+            </FormCell>
+            <FormCell span="quarter" label={l.fieldOrder} htmlFor="sl-order">
+              <input id="sl-order" type="number" className="field" value={editing.form.sort_order} onChange={(e) => set({ sort_order: Number(e.target.value) })} />
+            </FormCell>
+          </FormGrid>
+          <div className="flex">
+            <button type="button" onClick={() => setEditing(null)} className="gbtn gbtn-cell w-[calc(var(--cell)*3)]"><X size={16} /> {l.cancel}</button>
+            <button type="submit" disabled={saving} className="gbtn gbtn-primary flex-1">{saving ? <Loader2 size={16} className="animate-spin" /> : <>{l.save} <Save size={16} /></>}</button>
           </div>
         </form>
       )}
 
-      {!links && <div className="h-[calc(var(--cell)*1.5)] flex items-center justify-center"><Loader2 className="animate-spin text-primary-strong" /></div>}
-      {links?.length === 0 && !editing && <p className={`${px} min-h-[var(--cell)] flex items-center text-sm text-muted shadow-[inset_0_1px_0_var(--line)]`}>{l.empty}</p>}
+      {!links && <div className="h-[var(--cell)] flex items-center justify-center shadow-[inset_0_1px_0_var(--line)]"><Loader2 className="animate-spin text-primary-strong" /></div>}
+      {links?.length === 0 && !editing && <p className={`${px} h-[var(--cell)] flex items-center text-sm text-muted shadow-[inset_0_1px_0_var(--line)]`}>{l.empty}</p>}
       {links && groupByCategory(links).map(([category, items]) => (
         <div key={category || '_'}>
-          <p className={`h-[calc(var(--cell)*0.6)] flex items-center ${px} label !text-[0.65rem] uppercase tracking-widest text-muted shadow-[inset_0_1px_0_var(--line)]`}>{category || l.general}</p>
+          <RowLabel>{category || l.general}</RowLabel>
           {items.map((link) => (
             <div key={link.id} className="flex items-stretch shadow-[inset_0_1px_0_var(--line)]">
-              <div className={`flex-1 min-w-0 ${px} py-2.5`}>
+              <RowText>
                 <p className="text-sm font-medium truncate">{pickText(link.title, lang)}</p>
                 <p className="text-[0.7rem] text-muted font-mono truncate">{link.url}</p>
-              </div>
+              </RowText>
               <button type="button" onClick={() => open(link)} aria-label={`${l.edit}: ${pickText(link.title, lang)}`} className="w-[var(--cell)] shrink-0 flex items-center justify-center shadow-[inset_1px_0_0_var(--line)] hover:bg-[var(--bg-hover)]"><Pencil size={16} /></button>
               <button type="button" onClick={() => remove(link)} aria-label={l.removeConfirm.replace('{title}', pickText(link.title, lang))} className="w-[var(--cell)] shrink-0 flex items-center justify-center text-red-600 shadow-[inset_1px_0_0_var(--line)] hover:bg-red-600 hover:text-white"><Trash2 size={16} /></button>
             </div>

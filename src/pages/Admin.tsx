@@ -6,7 +6,9 @@ import { ArrowUpRight, Eye, EyeOff, Globe, Loader2, Plus, UserCog } from 'lucide
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
-import { Cell, GridSection, SnapBox, Spacer } from '../components/grid/Grid';
+import { Cell, GridSection, Spacer } from '../components/grid/Grid';
+import { FormCell, FormGrid, FormNote } from '../components/grid/FormGrid';
+import { RowText } from '../components/grid/Rows';
 import { supabase } from '../lib/supabase';
 import { useMyProfile } from '../lib/useMyProfile';
 import { useGroupsText } from '../i18n/groups';
@@ -143,45 +145,37 @@ const Admin = () => {
             <h3 className="title flex-1">{a.newGroup}</h3>
           </div>
           <form onSubmit={create}>
-            <SnapBox className="p-[calc(var(--cell)*0.3)]">
-              <p className="text-xs text-muted mb-4">{a.newHint}</p>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="md:col-span-2">
-                  <label htmlFor="g-name" className="field-label">{a.fieldName}</label>
-                  <input
-                    id="g-name" required className="field" maxLength={100} placeholder="AWS Student Builder Group Minha Universidade"
-                    value={form.name}
-                    onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="g-short" className="field-label">{a.fieldShort}</label>
-                  <input
-                    id="g-short" required className="field" maxLength={40} placeholder="Minha Universidade"
-                    value={form.short_name}
-                    onChange={(e) => setForm((f) => ({ ...f, short_name: e.target.value, slug: slugTouched ? f.slug : slugify(e.target.value) }))}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="g-slug" className="field-label">{a.fieldSlug}</label>
-                  <input
-                    id="g-slug" required className="field font-mono" maxLength={40} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="minha-universidade"
-                    value={form.slug}
-                    onChange={(e) => { setSlugTouched(true); setForm((f) => ({ ...f, slug: slugify(e.target.value) })); }}
-                  />
-                  <p className="text-xs text-muted mt-1">{a.slugHint.replace('{slug}', form.slug || '…')}</p>
-                </div>
-                <div className="md:col-span-2">
-                  <label htmlFor="g-leader" className="field-label">{a.fieldLeader}</label>
-                  <input
-                    id="g-leader" required type="email" className="field" placeholder="lider@exemplo.com"
-                    value={form.leader_email}
-                    onChange={(e) => setForm((f) => ({ ...f, leader_email: e.target.value }))}
-                  />
-                  <p className="text-xs text-muted mt-1">{a.leaderHint}</p>
-                </div>
-              </div>
-            </SnapBox>
+            <FormGrid>
+              <FormNote>{a.newHint}</FormNote>
+              <FormCell label={a.fieldName} htmlFor="g-name">
+                <input
+                  id="g-name" required className="field" maxLength={100} placeholder="AWS Student Builder Group Minha Universidade"
+                  value={form.name}
+                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                />
+              </FormCell>
+              <FormCell span="half" label={a.fieldShort} htmlFor="g-short">
+                <input
+                  id="g-short" required className="field" maxLength={40} placeholder="Minha Universidade"
+                  value={form.short_name}
+                  onChange={(e) => setForm((f) => ({ ...f, short_name: e.target.value, slug: slugTouched ? f.slug : slugify(e.target.value) }))}
+                />
+              </FormCell>
+              <FormCell span="half" label={a.fieldSlug} htmlFor="g-slug" hint={a.slugHint.replace('{slug}', form.slug || '…')}>
+                <input
+                  id="g-slug" required className="field font-mono" maxLength={40} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="minha-universidade"
+                  value={form.slug}
+                  onChange={(e) => { setSlugTouched(true); setForm((f) => ({ ...f, slug: slugify(e.target.value) })); }}
+                />
+              </FormCell>
+              <FormCell label={a.fieldLeader} htmlFor="g-leader" hint={a.leaderHint}>
+                <input
+                  id="g-leader" required type="email" className="field" placeholder="lider@exemplo.com"
+                  value={form.leader_email}
+                  onChange={(e) => setForm((f) => ({ ...f, leader_email: e.target.value }))}
+                />
+              </FormCell>
+            </FormGrid>
             <button type="submit" disabled={saving} className="gbtn gbtn-primary w-full">
               {saving ? <Loader2 className="animate-spin mx-auto" size={18} /> : <>{a.create} <Plus size={16} /></>}
             </button>
@@ -194,20 +188,20 @@ const Admin = () => {
           <div className="flex items-center gap-3 h-[var(--cell)] shadow-[inset_0_-1px_0_var(--line)]">
             <h3 className={`title flex-1 ${px}`}>{a.groups}</h3>
           </div>
-          {!groups && <div className="h-[calc(var(--cell)*2)] flex items-center justify-center"><Loader2 className="animate-spin text-primary-strong" /></div>}
+          {!groups && <div className="h-[var(--cell)] flex items-center justify-center shadow-[inset_0_1px_0_var(--line)]"><Loader2 className="animate-spin text-primary-strong" /></div>}
           {groups?.map((g) => (
             <div key={g.id} className="flex flex-col md:flex-row md:items-stretch shadow-[inset_0_1px_0_var(--line)]">
-              <div className={`flex-1 min-w-0 self-center ${px} py-3`}>
+              <RowText>
                 <p className="text-sm font-medium truncate flex items-center gap-2">
                   {g.name}
                   {g.status === 'hidden' && <span className="badge bg-ink text-white">{a.hidden}</span>}
                 </p>
-                <p className="text-xs text-muted break-words">
+                <p className="text-xs text-muted truncate">
                   /{g.slug}{g.domain && <> · {g.domain}</>} · {g.members} {a.members} · {a.leader}: {g.leader_name || g.leader_email || '—'}
                 </p>
-              </div>
+              </RowText>
               <div className="flex shrink-0 shadow-[inset_0_1px_0_var(--line)] md:shadow-none">
-                <Link to={`/${g.slug}/dashboard`} className="gbtn gbtn-line flex-1 md:flex-none">{a.manage} <ArrowUpRight size={14} /></Link>
+                <Link to={`/${g.slug}/dashboard`} className="gbtn gbtn-cell flex-1 md:flex-none md:w-[calc(var(--cell)*3)]">{a.manage} <ArrowUpRight size={14} /></Link>
                 <button onClick={() => changeDomain(g)} disabled={busy === g.id} aria-label={`${gt.domain.action}: ${g.name}`} title={gt.domain.action}
                   className="w-[var(--cell)] h-[var(--cell)] flex items-center justify-center text-muted hover:text-primary-strong shadow-[inset_1px_0_0_var(--line)]">
                   <Globe size={16} />

@@ -124,12 +124,12 @@ const ConnectedAccounts = () => {
                   onClick={() => disconnect(identity, name)}
                   disabled={busy !== null || isLast}
                   title={isLast ? p.accountsLast : undefined}
-                  className={`shrink-0 ${px} label !text-xs shadow-[inset_1px_0_0_var(--line)] transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-inherit disabled:cursor-not-allowed`}
+                  className={`shrink-0 w-[calc(var(--cell)*2)] flex items-center justify-center label !text-xs shadow-[inset_1px_0_0_var(--line)] transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-inherit disabled:cursor-not-allowed`}
                 >
                   {busy === id ? <Loader2 size={14} className="animate-spin" /> : p.accountsDisconnect}
                 </button>
               ) : (
-                <button onClick={() => connect(id)} disabled={busy !== null} className="gbtn gbtn-ink shrink-0 !h-auto !text-xs">
+                <button onClick={() => connect(id)} disabled={busy !== null} className="gbtn gbtn-ink shrink-0 !h-auto !text-xs w-[calc(var(--cell)*2)] !justify-center">
                   {busy === id ? <Loader2 size={14} className="animate-spin" /> : p.accountsConnect}
                 </button>
               )}
@@ -137,7 +137,7 @@ const ConnectedAccounts = () => {
           );
         })
       )}
-      {ssoCount === 1 && <p className={`${px} py-3 text-xs text-muted shadow-[inset_0_1px_0_var(--line)]`}>{p.accountsLast}</p>}
+      {ssoCount === 1 && <div className="shadow-[inset_0_1px_0_var(--line)]"><SnapBox className={`${px} py-3`}><p className="text-xs text-muted">{p.accountsLast}</p></SnapBox></div>}
     </Cell>
   );
 };

@@ -20,7 +20,6 @@ const PillarsSection = lazy(() => import('../components/sections/PillarsSection'
 const RewardsSection = lazy(() => import('../components/sections/RewardsSection'));
 const StepsSection = lazy(() => import('../components/sections/StepsSection'));
 const FaqSection = lazy(() => import('../components/sections/FaqSection'));
-const FindGroupSection = lazy(() => import('../components/sections/FindGroupSection'));
 const Footer = lazy(() => import('../components/Footer'));
 
 const px = 'px-[calc(var(--cell)*0.3)]';
@@ -96,7 +95,6 @@ const ProgramHome = () => {
         <RewardsSection />
         <StepsSection />
         <FaqSection />
-        <FindGroupSection />
         <Footer />
       </BelowFold>
     </div>

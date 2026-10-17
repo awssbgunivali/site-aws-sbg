@@ -29,6 +29,7 @@ import { Link } from '../groups/GroupLink';
 import { Block, Cell, GridSection, SnapBox, Spacer } from '../components/grid/Grid';
 import { useGrid } from '../components/grid/gridContext';
 import { tabSpans } from '../lib/tabSpans';
+import { usePanelCols } from '../components/grid/formSpans';
 import { fmt, useI18n } from '../i18n/context';
 import { toast } from 'sonner';
 import { eventDate, fromFormFields, isPastEvent, toFormFields } from '../lib/eventDate';
@@ -83,6 +84,8 @@ const Dashboard: React.FC = () => {
   const { group } = useGroup();
   const base = useGroupBase() ?? '';
   const { cols } = useGrid();
+  // Largura do painel em células (chamado antes dos retornos antecipados: regra dos hooks)
+  const panelColsHook = usePanelCols();
   const MEMBER_AREA_ENABLED = memberAreaEnabled(group);
   const MEMBER_WALL_ENABLED = memberWallEnabled(group);
   const navigate = useNavigate();
@@ -351,7 +354,7 @@ const Dashboard: React.FC = () => {
   const hashTab = window.location.hash.slice(1) as TabId;
   const tab: TabId = (activeTab && tabs.includes(activeTab) ? activeTab : tabs.includes(hashTab) ? hashTab : tabs[0]) ?? 'eventos';
   // Largura do painel em células (24 colunas: 20; 16: 14; 8: 8) e quantas células cada aba ocupa
-  const panelCols = cols === 24 ? 20 : cols === 16 ? 14 : 8;
+  const panelCols = panelColsHook;
   const spans = tabSpans(tabs.length, panelCols, cols === 8 ? 4 : 3);
   const selectTab = (next: TabId) => {
     setActiveTab(next);

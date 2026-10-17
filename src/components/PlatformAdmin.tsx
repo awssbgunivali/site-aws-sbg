@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Globe2, Loader2, Save } from 'lucide-react';
-import { Cell, SnapBox } from './grid/Grid';
+import { Cell } from './grid/Grid';
+import { FormCell, FormGrid, FormNote } from './grid/FormGrid';
 import LocalizedField from './LocalizedField';
 import ProgramListEditor, { type FieldSpec } from './ProgramListEditor';
 import { supabase } from '../lib/supabase';
@@ -11,8 +12,6 @@ import { defaultProgramList } from '../platform/defaults';
 import type { ProgramContent, ProgramListKey } from '../platform/types';
 import { SOCIAL_KEYS, type LocalizedText, type SocialKey } from '../groups/types';
 import { useGroupsText } from '../i18n/groups';
-
-const px = 'px-[calc(var(--cell)*0.3)]';
 
 const LIST_SCHEMAS: Record<ProgramListKey, FieldSpec[]> = {
   stats: [{ key: 'value', kind: 'number' }, { key: 'prefix', kind: 'text' }, { key: 'suffix', kind: 'text' }, { key: 'label', kind: 'loc' }],
@@ -91,39 +90,34 @@ const PlatformAdmin = () => {
         <h3 className="title flex-1">{p.title}</h3>
       </div>
       <form onSubmit={save}>
-        <SnapBox className={`${px} py-4 space-y-5`}>
-          <p className="text-xs text-muted">{p.hint}</p>
-          <div className="grid md:grid-cols-3 gap-4">
-            <div>
-              <label htmlFor="pf-name" className="field-label">{p.name}</label>
-              <input id="pf-name" className="field" maxLength={100} placeholder={p.namePh} value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
-            </div>
-            <div>
-              <label htmlFor="pf-region" className="field-label">{p.region}</label>
-              <input id="pf-region" className="field" maxLength={40} value={form.region} onChange={(e) => setForm((f) => ({ ...f, region: e.target.value }))} />
-              <p className="text-xs text-muted mt-1">{p.regionHint}</p>
-            </div>
-            <div>
-              <label htmlFor="pf-contact" className="field-label">{p.contact}</label>
-              <input id="pf-contact" type="email" className="field" value={form.contact} onChange={(e) => setForm((f) => ({ ...f, contact: e.target.value }))} />
-            </div>
-          </div>
-          <LocalizedField label={p.tagline} value={form.tagline} onChange={(v) => setForm((f) => ({ ...f, tagline: v }))} max={300} />
-          <div>
-            <span className="field-label">{p.socials}</span>
-            <div className="grid md:grid-cols-3 gap-3">
-              {SOCIAL_KEYS.map((k) => (
-                <input key={k} aria-label={sl[k]} placeholder={`${sl[k]} · https://…`} inputMode="url" className="field" value={form.socials[k]}
-                  onChange={(e) => setForm((f) => ({ ...f, socials: { ...f.socials, [k]: e.target.value } }))} />
-              ))}
-            </div>
-          </div>
-          <div className="space-y-2">
-            <p className="field-label !mb-0">{p.contentTitle}</p>
-            <p className="text-xs text-muted">{p.contentHint}</p>
-            {LIST_KEYS.map((key) => (
+        <FormGrid>
+          <FormNote>{p.hint}</FormNote>
+          <FormCell span="half" label={p.name} htmlFor="pf-name">
+            <input id="pf-name" className="field" maxLength={100} placeholder={p.namePh} value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+          </FormCell>
+          <FormCell span="quarter" label={p.region} htmlFor="pf-region" hint={p.regionHint}>
+            <input id="pf-region" className="field" maxLength={40} value={form.region} onChange={(e) => setForm((f) => ({ ...f, region: e.target.value }))} />
+          </FormCell>
+          <FormCell span="quarter" label={p.contact} htmlFor="pf-contact">
+            <input id="pf-contact" type="email" className="field" value={form.contact} onChange={(e) => setForm((f) => ({ ...f, contact: e.target.value }))} />
+          </FormCell>
+          <FormCell>
+            <LocalizedField label={p.tagline} value={form.tagline} onChange={(v) => setForm((f) => ({ ...f, tagline: v }))} max={300} />
+          </FormCell>
+          <FormNote><span className="field-label !mb-0">{p.socials}</span></FormNote>
+          {SOCIAL_KEYS.map((k) => (
+            <FormCell key={k} span="quarter" label={sl[k]} htmlFor={`pf-soc-${k}`}>
+              <input id={`pf-soc-${k}`} placeholder="https://…" inputMode="url" className="field" value={form.socials[k]}
+                onChange={(e) => setForm((f) => ({ ...f, socials: { ...f.socials, [k]: e.target.value } }))} />
+            </FormCell>
+          ))}
+          <FormNote>
+            <span className="field-label !mb-1">{p.contentTitle}</span>
+            {p.contentHint}
+          </FormNote>
+          {LIST_KEYS.map((key) => (
+            <div key={key} style={{ gridColumn: '1 / -1' }}>
               <ProgramListEditor
-                key={key}
                 title={p.lists[key]}
                 schema={LIST_SCHEMAS[key]}
                 max={LIST_MAX[key]}
@@ -131,9 +125,9 @@ const PlatformAdmin = () => {
                 defaults={() => defaultProgramList(key) as Record<string, unknown>[]}
                 onChange={(items) => setForm((f) => ({ ...f, content: { ...f.content, [key]: items } }))}
               />
-            ))}
-          </div>
-        </SnapBox>
+            </div>
+          ))}
+        </FormGrid>
         <button type="submit" disabled={saving} className="gbtn gbtn-primary w-full">
           {saving ? <Loader2 className="animate-spin mx-auto" size={18} /> : <>{p.save} <Save size={16} /></>}
         </button>

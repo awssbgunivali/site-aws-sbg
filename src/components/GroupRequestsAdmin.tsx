@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Check, Inbox, Loader2, X } from 'lucide-react';
 import { Cell } from './grid/Grid';
+import { RowText } from './grid/Rows';
 import { approveGroupRequest, fetchGroupRequests, rejectGroupRequest, slugify, type GroupRequest } from '../lib/groupRequests';
 import { useGroupsText } from '../i18n/groups';
 
@@ -54,22 +55,22 @@ const GroupRequestsAdmin = ({ onApproved }: { onApproved: () => void }) => {
       <div className="flex items-center gap-3 h-[var(--cell)] shadow-[inset_0_-1px_0_var(--line)]">
         <span className="w-[var(--cell)] h-full flex items-center justify-center text-primary-strong shadow-[inset_-1px_0_0_var(--line)]"><Inbox size={18} /></span>
         <h3 className="title flex-1">{r.adminTitle}</h3>
-        {rows && rows.length > 0 && <span className={`${px} badge bg-magenta text-ink mr-3`}>{rows.length}</span>}
+        {rows && rows.length > 0 && <span className="w-[var(--cell)] h-full flex items-center justify-center bg-magenta text-ink font-mono text-sm">{rows.length}</span>}
       </div>
-      {!rows && <div className="h-[calc(var(--cell)*1.5)] flex items-center justify-center"><Loader2 className="animate-spin text-primary-strong" /></div>}
-      {rows?.length === 0 && <p className={`${px} min-h-[var(--cell)] flex items-center text-sm text-muted`}>{r.adminEmpty}</p>}
+      {!rows && <div className="h-[var(--cell)] flex items-center justify-center shadow-[inset_0_1px_0_var(--line)]"><Loader2 className="animate-spin text-primary-strong" /></div>}
+      {rows?.length === 0 && <p className={`${px} h-[var(--cell)] flex items-center text-sm text-muted shadow-[inset_0_1px_0_var(--line)]`}>{r.adminEmpty}</p>}
       {rows?.map((req) => (
         <div key={req.id} className="flex flex-col md:flex-row md:items-stretch shadow-[inset_0_1px_0_var(--line)]">
-          <div className={`flex-1 min-w-0 ${px} py-3`}>
+          <RowText>
             <p className="text-sm font-medium">{req.name} <span className="text-muted">· {req.short_name}</span></p>
             <p className="text-xs text-muted">{[req.institution, req.city, req.country].filter(Boolean).join(' · ')} · {req.contact_email}</p>
             {req.message && <p className="text-xs mt-1 whitespace-pre-line">{req.message}</p>}
-          </div>
-          <div className="flex shrink-0">
-            <button onClick={() => approve(req)} disabled={busy === req.id} className="gbtn gbtn-primary flex-1 md:flex-none">
+          </RowText>
+          <div className="flex shrink-0 shadow-[inset_0_1px_0_var(--line)] md:shadow-none">
+            <button onClick={() => approve(req)} disabled={busy === req.id} className="gbtn gbtn-primary flex-1 md:flex-none md:w-[calc(var(--cell)*3)]">
               {busy === req.id ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />} {r.approve}
             </button>
-            <button onClick={() => reject(req)} disabled={busy === req.id} className="gbtn gbtn-line flex-1 md:flex-none"><X size={16} /> {r.reject}</button>
+            <button onClick={() => reject(req)} disabled={busy === req.id} className="gbtn gbtn-cell flex-1 md:flex-none md:w-[calc(var(--cell)*3)]"><X size={16} /> {r.reject}</button>
           </div>
         </div>
       ))}

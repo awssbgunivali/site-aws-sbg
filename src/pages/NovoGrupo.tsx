@@ -5,7 +5,9 @@ import { ArrowUpRight, Loader2, Send } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
-import { Cell, GridSection, SnapBox, Spacer } from '../components/grid/Grid';
+import { Cell, GridSection, Spacer } from '../components/grid/Grid';
+import { FormCell, FormGrid, type FieldSpan } from '../components/grid/FormGrid';
+import { RowText } from '../components/grid/Rows';
 import { useMyProfile } from '../lib/useMyProfile';
 import { supabase } from '../lib/supabase';
 import { fetchGroupRequests, submitGroupRequest, type GroupRequest } from '../lib/groupRequests';
@@ -51,12 +53,11 @@ const NovoGrupo = () => {
     }
   };
 
-  const input = (key: keyof typeof form, label: string, opts: { required?: boolean; max?: number; type?: string; ph?: string } = {}) => (
-    <div>
-      <label htmlFor={`req-${key}`} className="field-label">{label}</label>
+  const input = (key: keyof typeof form, label: string, opts: { required?: boolean; max?: number; type?: string; ph?: string; span?: FieldSpan } = {}) => (
+    <FormCell span={opts.span} label={label} htmlFor={`req-${key}`}>
       <input id={`req-${key}`} className="field" type={opts.type ?? 'text'} required={opts.required} maxLength={opts.max ?? 120} placeholder={opts.ph}
         value={form[key]} onChange={(e) => set({ [key]: e.target.value } as Partial<typeof form>)} />
-    </div>
+    </FormCell>
   );
 
   return (
@@ -67,15 +68,17 @@ const NovoGrupo = () => {
         {mine.length > 0 && (
           <>
             <Cell c={[1, 2, 3]} s={[8, 14, 20]} panel>
-              <p className={`h-[var(--cell)] flex items-center ${px} title shadow-[inset_0_-1px_0_var(--line)]`}>{r.mine}</p>
+              <p className={`h-[var(--cell)] flex items-center ${px} title`}>{r.mine}</p>
               {mine.map((m) => (
-                <div key={m.id} className={`flex flex-col md:flex-row md:items-center gap-2 ${px} py-3 shadow-[inset_0_-1px_0_var(--line)]`}>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium">{m.name}</p>
+                <div key={m.id} className="flex flex-col md:flex-row md:items-stretch shadow-[inset_0_1px_0_var(--line)]">
+                  <RowText>
+                    <p className="text-sm font-medium truncate">{m.name}</p>
                     {m.review_note && <p className="text-xs text-muted">{m.review_note}</p>}
+                  </RowText>
+                  <div className="flex shrink-0 shadow-[inset_0_1px_0_var(--line)] md:shadow-none">
+                    <span className={`w-[calc(var(--cell)*3)] h-[var(--cell)] flex items-center justify-center label !text-xs shadow-[inset_1px_0_0_var(--line)] ${m.status === 'approved' ? 'bg-mint text-ink' : m.status === 'rejected' ? 'bg-magenta text-ink' : ''}`}>{r.status[m.status]}</span>
+                    {m.group?.slug && <Link to={`/${m.group.slug}/dashboard`} className="gbtn gbtn-cell w-[calc(var(--cell)*4)]">{r.openGroup} <ArrowUpRight size={14} /></Link>}
                   </div>
-                  <span className={`badge ${m.status === 'approved' ? 'bg-mint text-ink' : m.status === 'rejected' ? 'bg-magenta text-ink' : 'bg-ink text-white'}`}>{r.status[m.status]}</span>
-                  {m.group?.slug && <Link to={`/${m.group.slug}/dashboard`} className="gbtn gbtn-line">{r.openGroup} <ArrowUpRight size={14} /></Link>}
                 </div>
               ))}
             </Cell>
@@ -85,20 +88,17 @@ const NovoGrupo = () => {
         {!pending && (
           <Cell c={[1, 2, 3]} s={[8, 14, 20]} panel>
             <form onSubmit={send}>
-              <SnapBox className={`${px} py-4`}>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="md:col-span-2">{input('name', r.name, { required: true, max: 100, ph: r.namePh })}</div>
-                  {input('short', r.short, { required: true, max: 40 })}
-                  {input('institution', r.institution)}
-                  {input('city', r.city, { max: 80 })}
-                  {input('country', r.country, { max: 60 })}
-                  <div className="md:col-span-2">{input('contact', r.contact, { required: true, type: 'email', max: 200 })}</div>
-                  <div className="md:col-span-2">
-                    <label htmlFor="req-message" className="field-label">{r.message}</label>
-                    <textarea id="req-message" className="field h-28" maxLength={2000} value={form.message} onChange={(e) => set({ message: e.target.value })} />
-                  </div>
-                </div>
-              </SnapBox>
+              <FormGrid>
+                {input('name', r.name, { required: true, max: 100, ph: r.namePh })}
+                {input('short', r.short, { required: true, max: 40, span: 'half' })}
+                {input('institution', r.institution, { span: 'half' })}
+                {input('city', r.city, { max: 80, span: 'half' })}
+                {input('country', r.country, { max: 60, span: 'half' })}
+                {input('contact', r.contact, { required: true, type: 'email', max: 200 })}
+                <FormCell label={r.message} htmlFor="req-message">
+                  <textarea id="req-message" className="field resize-none block h-[calc(var(--cell)*3)]" maxLength={2000} value={form.message} onChange={(e) => set({ message: e.target.value })} />
+                </FormCell>
+              </FormGrid>
               <button type="submit" disabled={sending} className="gbtn gbtn-primary w-full">
                 {sending ? <Loader2 size={16} className="animate-spin" /> : <>{r.send} <Send size={16} /></>}
               </button>

@@ -12,8 +12,9 @@ import type { FeatureKey } from '../groups/types';
 import { LANGS, type Lang } from '../i18n/context';
 import { useGroupsText } from '../i18n/groups';
 import LocalizedField from './LocalizedField';
+import { FormCell, FormGrid, FormNote, type FieldSpan } from './grid/FormGrid';
+import { PanelNote } from './grid/Rows';
 
-const px = 'px-[calc(var(--cell)*0.3)]';
 
 interface Form {
   name: string;
@@ -71,14 +72,14 @@ const cleanLoc = (v: Required<LocalizedText>): LocalizedText | null => {
 const compact = <T extends string>(map: Record<T, string>) =>
   Object.fromEntries((Object.keys(map) as T[]).map((k) => [k, normalizeUrl(map[k])]).filter(([, v]) => v)) as Partial<Record<T, string>>;
 
-const Section = ({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) => (
-  <section className="space-y-4">
-    <div>
+/** Cabeçalho de uma seção do formulário: faixa da largura toda, com linha em cima e altura em células inteiras */
+const SectionHead = ({ title, hint }: { title: string; hint?: string }) => (
+  <div style={{ gridColumn: '1 / -1' }} className="shadow-[inset_0_1px_0_var(--line)]">
+    <SnapBox className="px-[calc(var(--cell)*0.3)] py-3">
       <h4 className="eyebrow text-primary-strong">{title}</h4>
       {hint && <p className="text-xs text-muted mt-1.5">{hint}</p>}
-    </div>
-    {children}
-  </section>
+    </SnapBox>
+  </div>
 );
 
 // Painel do líder: tudo que é do grupo em um formulário só, dividido em seções.
@@ -141,15 +142,15 @@ const GroupSettings = () => {
     }
   };
 
-  const text = (key: 'name' | 'short_name' | 'institution' | 'city' | 'country' | 'founded_year', label: string, opts: { required?: boolean; max?: number; ph?: string; type?: string } = {}) => (
-    <div>
-      <label htmlFor={`gs-${key}`} className="field-label">{label}</label>
+  const text = (key: 'name' | 'short_name' | 'institution' | 'city' | 'country' | 'founded_year', label: string, opts: { required?: boolean; max?: number; ph?: string; type?: string; span?: FieldSpan } = {}) => (
+    <FormCell span={opts.span} label={label} htmlFor={`gs-${key}`}>
       <input
         id={`gs-${key}`} className="field" required={opts.required} maxLength={opts.max ?? 120} placeholder={opts.ph} type={opts.type ?? 'text'}
         value={form[key]} onChange={(e) => set(key, e.target.value)}
       />
-    </div>
+    </FormCell>
   );
+
 
   const preview = useMemo(() => (mascotFile ? URL.createObjectURL(mascotFile) : form.mascotImage), [mascotFile, form.mascotImage]);
   const logoPreview = useMemo(() => (logoFile ? URL.createObjectURL(logoFile) : form.logoUrl), [logoFile, form.logoUrl]);
@@ -171,159 +172,143 @@ const GroupSettings = () => {
       </div>
 
       <form onSubmit={save}>
-        <SnapBox className="p-[calc(var(--cell)*0.3)] space-y-8">
-          <p className="text-xs text-muted">{s.hint}</p>
+        <FormGrid>
+          <FormNote>{s.hint}</FormNote>
 
-          <Section title={s.secIdentity} hint={s.secIdentityHint}>
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="md:col-span-2">{text('name', s.fieldName, { required: true, max: 100, ph: 'AWS Student Builder Group Minha Universidade' })}</div>
-              {text('short_name', s.fieldShort, { required: true, max: 40, ph: 'Minha Universidade' })}
-              {text('institution', s.fieldInstitution, { ph: 'Universidade Exemplo' })}
-              {text('city', s.fieldCity, { max: 80 })}
-              {text('country', s.fieldCountry, { max: 60 })}
-              {text('founded_year', s.fieldFounded, { type: 'number', ph: '2025' })}
-              <div>
-                <label htmlFor="gs-lang" className="field-label">{s.fieldLang}</label>
-                <select id="gs-lang" className="field" value={form.default_lang} onChange={(e) => set('default_lang', e.target.value as Lang)}>
-                  <option value="pt">Português</option>
-                  <option value="en">English</option>
-                  <option value="es">Español</option>
-                </select>
+          <SectionHead title={s.secIdentity} hint={s.secIdentityHint} />
+          {text('name', s.fieldName, { required: true, max: 100, ph: 'AWS Student Builder Group Minha Universidade' })}
+          {text('short_name', s.fieldShort, { required: true, max: 40, ph: 'Minha Universidade', span: 'half' })}
+          {text('institution', s.fieldInstitution, { ph: 'Universidade Exemplo', span: 'half' })}
+          {text('city', s.fieldCity, { max: 80, span: 'half' })}
+          {text('country', s.fieldCountry, { max: 60, span: 'half' })}
+          {text('founded_year', s.fieldFounded, { type: 'number', ph: '2025', span: 'half' })}
+          <FormCell span="half" label={s.fieldLang} htmlFor="gs-lang">
+            <select id="gs-lang" className="field" value={form.default_lang} onChange={(e) => set('default_lang', e.target.value as Lang)}>
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </FormCell>
+
+          <SectionHead title={s.secVisual} hint={s.secVisualHint} />
+          <FormCell span="half" label={<><ImageIcon size={12} /> {s.logo}</>}>
+            <div className="flex items-stretch">
+              <div className="w-[calc(var(--cell)*2)] h-[calc(var(--cell)*2)] shrink-0 bg-mist overflow-hidden flex items-center justify-center shadow-[inset_0_0_0_1px_var(--line)]">
+                {logoPreview && <img src={logoPreview} alt="" className="w-full h-full object-contain" />}
               </div>
-            </div>
-          </Section>
-
-          <Section title={s.secVisual} hint={s.secVisualHint}>
-            <div className="grid md:grid-cols-[auto_1fr] gap-6">
-              <div>
-                <span className="field-label"><ImageIcon size={12} /> {s.logo}</span>
-                <div className="w-[calc(var(--cell)*2)] h-[calc(var(--cell)*2)] bg-mist overflow-hidden mb-2 flex items-center justify-center">
-                  {logoPreview && <img src={logoPreview} alt="" className="w-full h-full object-contain" />}
-                </div>
+              <SnapBox className="px-[calc(var(--cell)*0.3)] py-2 min-w-0">
                 <input
                   type="file" accept="image/png,image/jpeg,image/webp" aria-label={s.logo}
                   onChange={(e) => setLogoFile(e.target.files?.[0] ?? null)}
-                  className="text-xs max-w-[calc(var(--cell)*3.5)] file:mr-2 file:border-0 file:bg-ink file:text-white file:px-2 file:py-1 file:font-mono file:text-xs file:cursor-pointer"
+                  className="text-xs max-w-full file:mr-2 file:border-0 file:bg-ink file:text-white file:px-2 file:py-1 file:font-mono file:text-xs file:cursor-pointer"
                 />
                 <p className="text-xs text-muted mt-1">{s.logoHint}</p>
                 {(form.logoUrl || logoFile) && (
                   <button type="button" onClick={() => { setLogoFile(null); set('logoUrl', ''); }} className="block mt-1 text-xs text-muted hover:text-magenta-strong">{s.logoRemove}</button>
                 )}
-              </div>
-              <div>
-                <span className="field-label">{s.accent}</span>
-                <div role="radiogroup" aria-label={s.accent} className="flex flex-wrap gap-3">
-                  {ACCENT_KEYS.map((k) => {
-                    const on = form.accent === k;
-                    return (
-                      <button
-                        key={k}
-                        type="button"
-                        role="radio"
-                        aria-checked={on}
-                        onClick={() => set('accent', k)}
-                        className={`flex items-center gap-2 pr-3 h-[var(--cell)] shadow-[inset_0_0_0_1px_var(--line)] transition-colors ${on ? 'bg-ink text-white' : 'hover:bg-[var(--bg-hover)]'}`}
-                      >
-                        <span className="w-[var(--cell)] h-full flex items-center justify-center" style={{ background: ACCENTS[k].hex }}>{on && <Check size={18} className="text-ink" />}</span>
-                        <span className="label !text-xs">{s.accentNames[k]}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              </SnapBox>
             </div>
-          </Section>
-
-          <Section title={s.secTexts} hint={s.secTextsHint}>
-            <LocalizedField label={s.fieldTagline} value={form.tagline} onChange={(v) => set('tagline', v)} max={300} />
-            <LocalizedField label={s.fieldAbout} value={form.about} onChange={(v) => set('about', v)} rows={5} max={1500} />
-          </Section>
-
-          <Section title={s.secSocials} hint={s.secSocialsHint}>
-            <div className="grid md:grid-cols-2 gap-4">
-              {SOCIAL_KEYS.map((k) => (
-                <div key={k}>
-                  <label htmlFor={`gs-soc-${k}`} className="field-label">{s.socials[k]}</label>
-                  <input id={`gs-soc-${k}`} inputMode="url" className="field" maxLength={300} placeholder="https://…" value={form.socials[k]} onChange={(e) => set('socials', { ...form.socials, [k]: e.target.value })} />
-                </div>
-              ))}
+          </FormCell>
+          <FormCell span="half" label={s.accent}>
+            <div role="radiogroup" aria-label={s.accent} className="flex flex-wrap">
+              {ACCENT_KEYS.map((k) => {
+                const on = form.accent === k;
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => set('accent', k)}
+                    title={s.accentNames[k]}
+                    className={`w-[calc(var(--cell)*2)] h-[var(--cell)] flex items-stretch shadow-[inset_0_0_0_1px_var(--line)] transition-colors ${on ? 'bg-ink text-white' : 'hover:bg-[var(--bg-hover)]'}`}
+                  >
+                    <span className="w-[var(--cell)] shrink-0 flex items-center justify-center" style={{ background: ACCENTS[k].hex }}>{on && <Check size={18} className="text-ink" />}</span>
+                    <span className="flex-1 min-w-0 self-center px-1 label !text-[0.65rem] truncate">{s.accentNames[k]}</span>
+                  </button>
+                );
+              })}
             </div>
-          </Section>
+          </FormCell>
 
-          <Section title={s.secLinks} hint={s.secLinksHint}>
-            <div className="grid md:grid-cols-2 gap-4">
-              {URL_KEYS.map((k) => (
-                <div key={k}>
-                  <label htmlFor={`gs-url-${k}`} className="field-label">{s.urls[k].label}</label>
-                  <input id={`gs-url-${k}`} inputMode="url" className="field" maxLength={300} placeholder="https://…" value={form.urls[k]} onChange={(e) => set('urls', { ...form.urls, [k]: e.target.value })} />
-                  <p className="text-xs text-muted mt-1">{s.urls[k].hint}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
+          <SectionHead title={s.secTexts} hint={s.secTextsHint} />
+          <FormCell><LocalizedField label={s.fieldTagline} value={form.tagline} onChange={(v) => set('tagline', v)} max={300} /></FormCell>
+          <FormCell><LocalizedField label={s.fieldAbout} value={form.about} onChange={(v) => set('about', v)} rows={6} max={1500} /></FormCell>
 
-          <Section title={s.secFeatures} hint={s.secFeaturesHint}>
-            <div className="grid md:grid-cols-2 gap-3">
-              {featureRows.map((f) => (
-                <label key={f.key} className="flex items-start gap-3 cursor-pointer p-3 border border-[var(--line)]">
-                  <input type="checkbox" checked={form.features[f.key]} onChange={(e) => setFeature(f.key, e.target.checked)} className="mt-0.5 accent-[var(--primary)]" />
-                  <span className="text-sm">{f.label}<span className="block text-xs text-muted">{f.hint}</span></span>
-                </label>
-              ))}
-            </div>
-          </Section>
+          <SectionHead title={s.secSocials} hint={s.secSocialsHint} />
+          {SOCIAL_KEYS.map((k) => (
+            <FormCell key={k} span="half" label={s.socials[k]} htmlFor={`gs-soc-${k}`}>
+              <input id={`gs-soc-${k}`} inputMode="url" className="field" maxLength={300} placeholder="https://…" value={form.socials[k]} onChange={(e) => set('socials', { ...form.socials, [k]: e.target.value })} />
+            </FormCell>
+          ))}
+
+          <SectionHead title={s.secLinks} hint={s.secLinksHint} />
+          {URL_KEYS.map((k) => (
+            <FormCell key={k} span="half" label={s.urls[k].label} htmlFor={`gs-url-${k}`} hint={s.urls[k].hint}>
+              <input id={`gs-url-${k}`} inputMode="url" className="field" maxLength={300} placeholder="https://…" value={form.urls[k]} onChange={(e) => set('urls', { ...form.urls, [k]: e.target.value })} />
+            </FormCell>
+          ))}
+
+          <SectionHead title={s.secFeatures} hint={s.secFeaturesHint} />
+          {featureRows.map((f) => (
+            <FormCell key={f.key} span="half">
+              <label className="flex cursor-pointer shadow-[inset_0_0_0_1px_var(--line)] hover:bg-[var(--bg-hover)]">
+                <span className="w-[var(--cell)] shrink-0 flex items-start justify-center pt-[calc(var(--cell)*0.33)]">
+                  <input type="checkbox" checked={form.features[f.key]} onChange={(e) => setFeature(f.key, e.target.checked)} className="accent-[var(--primary)]" />
+                </span>
+                <SnapBox className="py-2 pr-[calc(var(--cell)*0.3)] min-h-[var(--cell)] flex flex-col justify-center">
+                  <span className="text-sm">{f.label}</span>
+                  <span className="block text-xs text-muted">{f.hint}</span>
+                </SnapBox>
+              </label>
+            </FormCell>
+          ))}
 
           {form.features.symbol && (
-          <Section title={s.secMascot} hint={s.secMascotHint}>
-            <div className="grid md:grid-cols-[auto_1fr] gap-6">
-              <div>
-                <span className="field-label"><ImageIcon size={12} /> {s.mascotImage}</span>
-                <div className="w-[calc(var(--cell)*3)] h-[calc(var(--cell)*3)] bg-mist overflow-hidden mb-2 flex items-center justify-center">
+            <>
+              <SectionHead title={s.secMascot} hint={s.secMascotHint} />
+              <FormCell span="quarter" label={<><ImageIcon size={12} /> {s.mascotImage}</>}>
+                <div className="w-[calc(var(--cell)*3)] h-[calc(var(--cell)*3)] max-w-full bg-mist overflow-hidden flex items-center justify-center shadow-[inset_0_0_0_1px_var(--line)]">
                   {preview && <img src={preview} alt="" className="w-full h-full object-contain" />}
                 </div>
-                <input
-                  type="file" accept="image/png,image/jpeg,image/webp" aria-label={s.mascotImage}
-                  onChange={(e) => setMascotFile(e.target.files?.[0] ?? null)}
-                  className="text-xs max-w-[calc(var(--cell)*3.5)] file:mr-2 file:border-0 file:bg-ink file:text-white file:px-2 file:py-1 file:font-mono file:text-xs file:cursor-pointer"
-                />
-                {(form.mascotImage || mascotFile) && (
-                  <button type="button" onClick={() => { setMascotFile(null); set('mascotImage', ''); }} className="block mt-2 text-xs text-muted hover:text-magenta-strong">{s.mascotRemove}</button>
-                )}
-              </div>
-              <div className="space-y-4 min-w-0">
-                <div>
-                  <label htmlFor="gs-mascot-name" className="field-label">{s.mascotName}</label>
-                  <input id="gs-mascot-name" className="field" maxLength={60} value={form.mascotName} onChange={(e) => set('mascotName', e.target.value)} />
-                </div>
-                <LocalizedField label={s.mascotDescription} value={form.mascotDescription} onChange={(v) => set('mascotDescription', v)} rows={3} max={400} />
-                <div>
-                  <span className="field-label">{s.mascotFacts}</span>
-                  <div className="space-y-3">
-                    {form.mascotFacts.map((fact, i) => (
-                      <div key={i} className="flex gap-2 items-start">
-                        <div className="flex-1 min-w-0">
-                          <LocalizedField label={`${s.mascotFact} ${i + 1}`} value={fact} max={300} onChange={(v) => set('mascotFacts', form.mascotFacts.map((f, j) => (j === i ? v : f)))} />
-                        </div>
-                        <button type="button" onClick={() => set('mascotFacts', form.mascotFacts.filter((_, j) => j !== i))} aria-label={s.mascotFactRemove} className="mt-6 w-[var(--cell)] h-[var(--cell)] shrink-0 flex items-center justify-center text-muted hover:text-magenta-strong shadow-[inset_0_0_0_1px_var(--line)]">
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                  {form.mascotFacts.length < 5 && (
-                    <button type="button" onClick={() => set('mascotFacts', [...form.mascotFacts, loc()])} className="gbtn gbtn-line mt-3 !justify-center"><Plus size={16} /> {s.mascotFactAdd}</button>
+                <SnapBox className="px-[calc(var(--cell)*0.3)] py-2">
+                  <input
+                    type="file" accept="image/png,image/jpeg,image/webp" aria-label={s.mascotImage}
+                    onChange={(e) => setMascotFile(e.target.files?.[0] ?? null)}
+                    className="text-xs max-w-full file:mr-2 file:border-0 file:bg-ink file:text-white file:px-2 file:py-1 file:font-mono file:text-xs file:cursor-pointer"
+                  />
+                  {(form.mascotImage || mascotFile) && (
+                    <button type="button" onClick={() => { setMascotFile(null); set('mascotImage', ''); }} className="block mt-2 text-xs text-muted hover:text-magenta-strong">{s.mascotRemove}</button>
                   )}
+                </SnapBox>
+              </FormCell>
+              <FormCell span="threeQuarters" label={s.mascotName} htmlFor="gs-mascot-name">
+                <input id="gs-mascot-name" className="field" maxLength={60} value={form.mascotName} onChange={(e) => set('mascotName', e.target.value)} />
+                <LocalizedField label={s.mascotDescription} value={form.mascotDescription} onChange={(v) => set('mascotDescription', v)} rows={4} max={400} />
+              </FormCell>
+              {form.mascotFacts.map((fact, i) => (
+                <FormCell key={i}>
+                  <LocalizedField label={`${s.mascotFact} ${i + 1}`} value={fact} max={300} onChange={(v) => set('mascotFacts', form.mascotFacts.map((f, j) => (j === i ? v : f)))} />
+                  <div className="flex">
+                    <button type="button" onClick={() => set('mascotFacts', form.mascotFacts.filter((_, j) => j !== i))} className="gbtn gbtn-cell w-[calc(var(--cell)*4)] text-muted">
+                      {s.mascotFactRemove} <Trash2 size={16} />
+                    </button>
+                  </div>
+                </FormCell>
+              ))}
+              {form.mascotFacts.length < 5 && (
+                <div style={{ gridColumn: '1 / -1' }} className="flex shadow-[inset_0_1px_0_var(--line)]">
+                  <button type="button" onClick={() => set('mascotFacts', [...form.mascotFacts, loc()])} className="gbtn gbtn-cell w-[calc(var(--cell)*5)]">{s.mascotFactAdd} <Plus size={16} /></button>
                 </div>
-              </div>
-            </div>
-          </Section>
+              )}
+            </>
           )}
-        </SnapBox>
+        </FormGrid>
         <button type="submit" disabled={saving} className="gbtn gbtn-primary w-full">
           {saving ? <Loader2 className="animate-spin mx-auto" size={18} /> : <>{s.save} <Save size={16} /></>}
         </button>
       </form>
-      <p className={`${px} py-3 text-xs text-muted shadow-[inset_0_1px_0_var(--line)]`}>{s.slugNote.replace('{slug}', group.slug)}</p>
+      <PanelNote line>{s.slugNote.replace('{slug}', group.slug)}</PanelNote>
     </Cell>
   );
 };
