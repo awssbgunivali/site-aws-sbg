@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { FontAwesomeIcon, faGithub, faInstagram, faLinkedinIn } from '../lib/brandIcons';
-import { Award, Globe } from 'lucide-react';
+import { Award, Globe, Users } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Cell, SnapBox, type R } from './grid/Grid';
 import { useI18n } from '../i18n/context';
@@ -9,6 +9,7 @@ import type { WallMember } from '../lib/members';
 import { safeUrl } from '../lib/safeUrl';
 import { parseCerts } from '../data/awsCerts';
 import CertBadges from './CertBadges';
+import { useGroupsText } from '../i18n/groups';
 import { socialSpans } from '../lib/socialSpans';
 
 const px = 'px-[calc(var(--cell)*0.3)]';
@@ -22,6 +23,69 @@ const wallPosition = (i: number): { c: R; s: R } => ({
 });
 
 const initials = (name: string) => name.split(' ').filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+
+/**
+ * Mural do programa: os grupos da pessoa numa linha só, sem cobrir a foto. Aparece o primeiro grupo e, se houver
+ * mais, um "+N" que abre a lista completa (cada grupo leva ao site dele).
+ */
+const GroupBadges = ({ name, groups }: { name: string; groups: NonNullable<WallMember['groups']> }) => {
+  const { t } = useI18n();
+  const label = useGroupsText().members.allGroups.replace('{name}', name);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const roleOf = (role: string) => (role === 'member' ? '' : t.dashboard.roleLabels[asRole(role)]);
+
+  // Fecha ao clicar fora ou com Esc
+  useEffect(() => {
+    if (!open) return undefined;
+    const onClick = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const [first, ...rest] = groups;
+  return (
+    <div ref={ref} className="absolute top-2 left-2 right-2 z-10">
+      <div className="flex items-center gap-1 min-w-0">
+        <RouterLink
+          to={`/${first.slug}`}
+          title={roleOf(first.role) ? `${first.short_name} · ${roleOf(first.role)}` : first.short_name}
+          className="badge bg-ink text-white hover:bg-primary hover:text-ink transition-colors min-w-0 max-w-[75%] truncate"
+        >
+          {first.short_name}
+        </RouterLink>
+        {rest.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={label}
+            title={label}
+            className={`badge shrink-0 transition-colors ${open ? 'bg-primary text-ink' : 'bg-ink text-white hover:bg-primary hover:text-ink'}`}
+          >
+            +{rest.length}
+          </button>
+        )}
+      </div>
+      {open && (
+        <div role="dialog" aria-label={label} className="mt-1 max-h-[calc(var(--cell)*3)] overflow-y-auto bg-ink text-white shadow-2xl t-dark">
+          <p className="flex items-center gap-1.5 px-2.5 py-1.5 label !text-[0.65rem] uppercase tracking-widest text-muted shadow-[inset_0_-1px_0_var(--line)]"><Users size={11} /> {label}</p>
+          {groups.map((g) => (
+            <RouterLink key={g.slug} to={`/${g.slug}`} className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-xs hover:bg-primary hover:text-ink transition-colors">
+              <span className="truncate">{g.short_name}</span>
+              {roleOf(g.role) && <span className="shrink-0 text-[0.65rem] opacity-70">{roleOf(g.role)}</span>}
+            </RouterLink>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 // Card de um membro no mural (foto quadrada, nome, título, bio e redes)
 const MemberWallCard = ({ member, index, reveal }: { member: WallMember; index: number; reveal?: number }) => {
@@ -49,20 +113,7 @@ const MemberWallCard = ({ member, index, reveal }: { member: WallMember; index: 
           </div>
         )}
         {member.groups ? (
-          // Mural do programa: um selo por grupo (leva ao site do grupo)
-          <div className="absolute top-2 left-2 right-2 flex flex-wrap gap-1">
-            {member.groups.slice(0, 3).map((g) => (
-              <RouterLink
-                key={g.slug}
-                to={`/${g.slug}`}
-                title={g.role === 'member' ? g.short_name : `${g.short_name} · ${t.dashboard.roleLabels[asRole(g.role)]}`}
-                className="badge bg-ink text-white hover:bg-primary hover:text-ink transition-colors"
-              >
-                {g.short_name}
-              </RouterLink>
-            ))}
-            {member.groups.length > 3 && <span className="badge bg-ink text-white">+{member.groups.length - 3}</span>}
-          </div>
+          <GroupBadges name={member.full_name} groups={member.groups} />
         ) : role !== 'member' && (
           <span className="absolute top-2 left-2 badge bg-ink text-white">{t.dashboard.roleLabels[role]}</span>
         )}

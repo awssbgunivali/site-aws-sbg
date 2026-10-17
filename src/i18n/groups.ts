@@ -238,6 +238,7 @@ const pt = {
     addButton: 'Adicionar',
     pending: 'Convidado',
     remove: 'Remover do grupo',
+    allGroups: 'Grupos de {name}',
   },
   dashboard: {
     tabsLabel: 'Seções do painel',
@@ -555,6 +556,7 @@ const en: GroupsText = {
     addButton: 'Add',
     pending: 'Invited',
     remove: 'Remove from group',
+    allGroups: '{name}’s groups',
   },
   dashboard: {
     tabsLabel: 'Dashboard sections',
@@ -870,6 +872,7 @@ const es: GroupsText = {
     addButton: 'Agregar',
     pending: 'Invitado',
     remove: 'Quitar del grupo',
+    allGroups: 'Grupos de {name}',
   },
   dashboard: {
     tabsLabel: 'Secciones del panel',
