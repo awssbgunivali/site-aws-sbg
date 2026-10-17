@@ -15,6 +15,7 @@ import AnnouncementsAdmin from '../components/AnnouncementsAdmin';
 import type { AnnounceableEvent } from '../lib/announcements';
 import MembersAdmin from '../components/MembersAdmin';
 import GroupSettings from '../components/GroupSettings';
+import StaffLinks from '../components/StaffLinks';
 import { useGroup, useGroupBase } from '../groups/context';
 import { memberAreaEnabled, memberWallEnabled } from '../groups/config';
 import { useGroupsText } from '../i18n/groups';
@@ -343,9 +344,9 @@ const Dashboard: React.FC = () => {
   // Abas do painel, conforme o cargo no grupo. O líder começa em "Grupo" (configurações); os demais, em "Eventos".
   type TabId = keyof typeof g.tabs;
   const tabs: TabId[] = leader
-    ? ['grupo', 'equipe', 'membros', 'eventos', 'apoiadores', 'comunicados', 'galeria']
+    ? ['grupo', 'equipe', 'membros', 'eventos', 'apoiadores', 'comunicados', 'galeria', 'links']
     : isAdmin
-      ? ['eventos', 'apoiadores', 'comunicados', 'galeria']
+      ? ['eventos', 'apoiadores', 'comunicados', 'galeria', 'links']
       : [...(MEMBER_AREA_ENABLED ? (['eventos'] as TabId[]) : []), ...(MEMBER_WALL_ENABLED ? (['mural'] as TabId[]) : [])];
   const hashTab = window.location.hash.slice(1) as TabId;
   const tab: TabId = (activeTab && tabs.includes(activeTab) ? activeTab : tabs.includes(hashTab) ? hashTab : tabs[0]) ?? 'eventos';
@@ -493,6 +494,7 @@ const Dashboard: React.FC = () => {
         {tab === 'apoiadores' && isAdmin && <SponsorsAdmin />}
         {tab === 'comunicados' && isAdmin && <AnnouncementsAdmin events={events.filter((e) => !isPastEvent(e.date))} prefill={announce} leader={leader} />}
         {tab === 'galeria' && isAdmin && <GalleryAdmin />}
+        {tab === 'links' && isAdmin && <StaffLinks />}
         {tab === 'mural' && MEMBER_WALL_ENABLED && (
           <>
             <Cell c={[1, 2, 3]} s={[8, 14, 20]} panel innerClassName="p-[calc(var(--cell)*0.4)]">

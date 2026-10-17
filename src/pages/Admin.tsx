@@ -13,6 +13,7 @@ import { useGroupsText } from '../i18n/groups';
 import { slugify } from '../lib/groupRequests';
 import PlatformAdmin from '../components/PlatformAdmin';
 import GroupRequestsAdmin from '../components/GroupRequestsAdmin';
+import StaffLinksAdmin from '../components/StaffLinksAdmin';
 
 const px = 'px-[calc(var(--cell)*0.3)]';
 
@@ -223,6 +224,8 @@ const Admin = () => {
             </div>
           ))}
         </Cell>
+        <Spacer />
+        <StaffLinksAdmin />
         <Spacer />
         <PlatformAdmin />
       </GridSection>
