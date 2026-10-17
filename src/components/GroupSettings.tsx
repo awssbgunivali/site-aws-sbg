@@ -75,7 +75,7 @@ const compact = <T extends string>(map: Record<T, string>) =>
 /** Cabeçalho de uma seção do formulário: faixa da largura toda, com linha em cima e altura em células inteiras */
 const SectionHead = ({ title, hint }: { title: string; hint?: string }) => (
   <div style={{ gridColumn: '1 / -1' }} className="shadow-[inset_0_1px_0_var(--line)]">
-    <SnapBox className="px-[calc(var(--cell)*0.3)] py-3">
+    <SnapBox className="px-[calc(var(--cell)*0.3)] py-2">
       <h4 className="eyebrow text-primary-strong">{title}</h4>
       {hint && <p className="text-xs text-muted mt-1.5">{hint}</p>}
     </SnapBox>
@@ -191,12 +191,12 @@ const GroupSettings = () => {
           </FormCell>
 
           <SectionHead title={s.secVisual} hint={s.secVisualHint} />
-          <FormCell span="half" label={<><ImageIcon size={12} /> {s.logo}</>}>
-            <div className="flex items-stretch">
+          <FormCell span="quarter" label={<><ImageIcon size={12} /> {s.logo}</>}>
+            <div className="flex flex-col min-w-0">
               <div className="w-[calc(var(--cell)*2)] h-[calc(var(--cell)*2)] shrink-0 bg-mist overflow-hidden flex items-center justify-center shadow-[inset_0_0_0_1px_var(--line)]">
                 {logoPreview && <img src={logoPreview} alt="" className="w-full h-full object-contain" />}
               </div>
-              <SnapBox className="px-[calc(var(--cell)*0.3)] py-2 min-w-0">
+              <SnapBox className="py-2 min-w-0">
                 <input
                   type="file" accept="image/png,image/jpeg,image/webp" aria-label={s.logo}
                   onChange={(e) => setLogoFile(e.target.files?.[0] ?? null)}
@@ -209,7 +209,7 @@ const GroupSettings = () => {
               </SnapBox>
             </div>
           </FormCell>
-          <FormCell span="half" label={s.accent}>
+          <FormCell span="threeQuarters" label={s.accent}>
             <div role="radiogroup" aria-label={s.accent} className="flex flex-wrap">
               {ACCENT_KEYS.map((k) => {
                 const on = form.accent === k;
@@ -284,7 +284,7 @@ const GroupSettings = () => {
               </FormCell>
               <FormCell span="threeQuarters" label={s.mascotName} htmlFor="gs-mascot-name">
                 <input id="gs-mascot-name" className="field" maxLength={60} value={form.mascotName} onChange={(e) => set('mascotName', e.target.value)} />
-                <LocalizedField label={s.mascotDescription} value={form.mascotDescription} onChange={(v) => set('mascotDescription', v)} rows={4} max={400} />
+                <div className="mt-4"><LocalizedField label={s.mascotDescription} value={form.mascotDescription} onChange={(v) => set('mascotDescription', v)} rows={4} max={400} /></div>
               </FormCell>
               {form.mascotFacts.map((fact, i) => (
                 <FormCell key={i}>

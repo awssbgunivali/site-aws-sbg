@@ -16,6 +16,7 @@ import { slugify } from '../lib/groupRequests';
 import PlatformAdmin from '../components/PlatformAdmin';
 import GroupRequestsAdmin from '../components/GroupRequestsAdmin';
 import StaffLinksAdmin from '../components/StaffLinksAdmin';
+import CertBadgesAdmin from '../components/CertBadgesAdmin';
 
 const px = 'px-[calc(var(--cell)*0.3)]';
 
@@ -222,6 +223,8 @@ const Admin = () => {
         <StaffLinksAdmin />
         <Spacer />
         <PlatformAdmin />
+        <Spacer />
+        <CertBadgesAdmin />
       </GridSection>
 
       <Footer />
