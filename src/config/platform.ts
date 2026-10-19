@@ -12,4 +12,10 @@ export const PLATFORM_REGION = env.VITE_PLATFORM_REGION?.trim() ?? '';
  */
 export const PLATFORM_URL = (env.VITE_PLATFORM_URL ?? '').trim().replace(/\/$/, '');
 
+/**
+ * VITE_STUDIO_URL: endereço do Estúdio (repositório studio-aws-sbg), ex.: https://studio.meusite.org. Com ele, o menu da
+ * conta mostra "Estúdio" para quem é líder ou core team de algum grupo. Sem ele, o item não aparece.
+ */
+export const STUDIO_URL = (env.VITE_STUDIO_URL ?? '').trim().replace(/\/$/, '');
+
 export const PLATFORM_FULL_NAME = PLATFORM_REGION ? `${PLATFORM_NAME} ${PLATFORM_REGION}` : PLATFORM_NAME;

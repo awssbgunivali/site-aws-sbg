@@ -4,11 +4,11 @@ import { Link } from '../groups/GroupLink';
 import { useGroupNavigate } from '../groups/paths';
 import { useGroupBase, useGroupOptional } from '../groups/context';
 import { useHostSlug } from '../groups/host';
-import { PLATFORM_URL } from '../config/platform';
+import { PLATFORM_URL, STUDIO_URL } from '../config/platform';
 import { featureOn, memberAreaEnabled } from '../groups/config';
 import { useGroupsText } from '../i18n/groups';
 import JoinGroupButton from './JoinGroupButton';
-import { LogOut, User, LayoutDashboard, ShieldCheck, Menu, X, ArrowRight, Check } from 'lucide-react';
+import { LogOut, User, LayoutDashboard, ShieldCheck, Menu, X, ArrowRight, Check, Palette } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SbgIcon from './SbgIcon';
 import UserAvatar from './UserAvatar';
@@ -47,6 +47,8 @@ const Header: React.FC = () => {
   const [user, setUser] = useState<{ id: string } | null>(null);
   const [userName, setUserName] = useState<string>('');
   const { avatarUrl, role: myRole, platformAdmin } = useMyProfile();
+  // Quem é líder ou core team de ALGUM grupo (qualquer um) pode usar o Estúdio; guarda de quem é a resposta
+  const [studioFor, setStudioFor] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false); // Menu do usuário
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -73,6 +75,15 @@ const Header: React.FC = () => {
   // Colunas livres para o nome do grupo no desktop (o menu ocupa 2 células por item, até a coluna 20)
   const nameCols = Math.min(7, 21 - navItems.length * 2 - 2);
   const fullName = nameCols >= 7;
+
+  useEffect(() => {
+    if (!user || !STUDIO_URL) return undefined;
+    let alive = true;
+    import('../lib/supabase').then(({ supabase }) => {
+      supabase.rpc('is_any_group_staff').then(({ data }) => { if (alive) setStudioFor(data === true ? user.id : null); });
+    });
+    return () => { alive = false; };
+  }, [user]);
 
   useEffect(() => {
     let alive = true;
@@ -232,6 +243,16 @@ const Header: React.FC = () => {
                       <Link to="/dashboard" onClick={() => setIsOpen(false)} className="h-[var(--cell)] flex items-center gap-3 px-4 label !text-sm border-t border-[var(--line)] hover:bg-[var(--bg-hover)]">
                         <LayoutDashboard size={16} className="text-primary" /> {t.nav.dashboard}
                       </Link>
+                    )}
+                    {/* Estúdio: só para quem está logado e é líder ou core team de algum grupo (o banco confere de novo lá) */}
+                    {STUDIO_URL && user && studioFor === user.id && (
+                      <a
+                        href={group && isStaff(myRole) ? `${STUDIO_URL}/?grupo=${encodeURIComponent(group.slug)}` : STUDIO_URL}
+                        onClick={() => setIsOpen(false)}
+                        className="h-[var(--cell)] flex items-center gap-3 px-4 label !text-sm border-t border-[var(--line)] hover:bg-[var(--bg-hover)]"
+                      >
+                        <Palette size={16} className="text-primary" /> {t.nav.studio}
+                      </a>
                     )}
                     {platformAdmin && (
                       <Link to="/admin" onClick={() => setIsOpen(false)} className="h-[var(--cell)] flex items-center gap-3 px-4 label !text-sm border-t border-[var(--line)] hover:bg-[var(--bg-hover)]">
