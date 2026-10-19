@@ -347,6 +347,8 @@ export const es: Dict = {
       saved: '¡Equipo actualizado!',
       removeConfirm: '¿Quitar a {name} del equipo?',
       removed: 'Persona eliminada.',
+      removeAccessConfirm: '{name} salió de la página del Equipo, pero sigue siendo core team (accede al Panel y al Studio). ¿Quitar también ese acceso? Sigue como miembro del grupo.',
+      accessRemoved: '{name} ahora es solo miembro: sin acceso al Panel ni al Studio.',
       error: 'Error: ',
       leaderTag: 'Líder',
       linkProfile: 'Vincular a un miembro',

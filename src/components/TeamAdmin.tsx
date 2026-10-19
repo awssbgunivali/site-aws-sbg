@@ -9,7 +9,7 @@ import { useGroup } from '../groups/context';
 import { useGroupsText } from '../i18n/groups';
 import { RowText } from './grid/Rows';
 import { removePublicFile } from '../lib/storageCleanup';
-import { ROLE_PRESETS, deleteTeamRow, fetchHiddenTeamYears, fetchProfiles, fetchTeamRows, saveTeamRow, setTeamYearHidden, uploadTeamPhoto, type ProfileRow, type TeamPrefill, type TeamRow, type TeamRowInput } from '../lib/team';
+import { ROLE_PRESETS, deleteTeamRow, setMemberRole, fetchHiddenTeamYears, fetchProfiles, fetchTeamRows, saveTeamRow, setTeamYearHidden, uploadTeamPhoto, type ProfileRow, type TeamPrefill, type TeamRow, type TeamRowInput } from '../lib/team';
 
 const px = 'px-[calc(var(--cell)*0.3)]';
 
@@ -188,7 +188,15 @@ const TeamAdmin = ({ prefill, onPrefillHandled }: TeamAdminProps) => {
     try {
       await deleteTeamRow(row.id);
       await removePublicFile('team', row.photo_url);
-      toast.success(ta.removed);
+      // Tirar da página da Equipe NÃO tira o acesso: o cargo (Dashboard e Studio) é um à parte, em Membros.
+      // Se a pessoa ainda é core team, pergunta se o acesso também deve sair.
+      const person = row.profile_id ? profiles.find((x) => x.id === row.profile_id) : undefined;
+      if (person?.role === 'core' && window.confirm(fmt(ta.removeAccessConfirm, { name: row.name }))) {
+        await setMemberRole(group.id, person.id, 'member');
+        toast.success(fmt(ta.accessRemoved, { name: row.name }));
+      } else {
+        toast.success(ta.removed);
+      }
       load();
     } catch (err) {
       toast.error(ta.error + (err as Error).message);

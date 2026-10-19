@@ -347,6 +347,8 @@ export const en: Dict = {
       saved: 'Team updated!',
       removeConfirm: 'Remove {name} from the team?',
       removed: 'Person removed.',
+      removeAccessConfirm: '{name} left the Team page but is still core team (can open the Dashboard and Studio). Remove that access too? They stay a group member.',
+      accessRemoved: '{name} is now a regular member: no Dashboard or Studio access.',
       error: 'Error: ',
       leaderTag: 'Leader',
       linkProfile: 'Link to a member',

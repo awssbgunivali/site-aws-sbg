@@ -347,6 +347,8 @@ export const pt = {
       saved: 'Equipe atualizada!',
       removeConfirm: 'Remover {name} da equipe?',
       removed: 'Pessoa removida.',
+      removeAccessConfirm: '{name} saiu da página da Equipe, mas ainda é core team (acessa o Dashboard e o Studio). Tirar esse acesso também? Ela continua como membro do grupo.',
+      accessRemoved: '{name} agora é só membro: sem acesso ao Dashboard e ao Studio.',
       error: 'Erro: ',
       leaderTag: 'Líder',
       linkProfile: 'Vincular a um membro',
