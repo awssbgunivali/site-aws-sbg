@@ -292,6 +292,7 @@ export const pt = {
     certsRemove: 'Remover certificação',
     certsView: 'Ver credencial: {name}',
     certsUrlInvalid: 'O link da certificação precisa ser um endereço válido (começando com https://).',
+    builderCenterInvalid: 'O Builder Center precisa ser um endereço do builder.aws.com (ex.: https://builder.aws.com/community/@usuario).',
     emailNews: 'Receber novidades por e-mail (novos eventos e o Student Community Day)',
     wallSave: 'Salvar perfil',
     wallSaved: 'Perfil atualizado!',

@@ -292,6 +292,7 @@ export const es: Dict = {
     certsRemove: 'Quitar certificación',
     certsView: 'Ver credencial: {name}',
     certsUrlInvalid: 'El enlace de la certificación debe ser una dirección válida (empezando con https://).',
+    builderCenterInvalid: 'El Builder Center debe ser una dirección de builder.aws.com (ej.: https://builder.aws.com/community/@usuario).',
     emailNews: 'Recibir novedades por correo (nuevos eventos y el Student Community Day)',
     wallSave: 'Guardar perfil',
     wallSaved: '¡Perfil actualizado!',

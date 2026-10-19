@@ -17,6 +17,7 @@ export interface WallMember {
   github: string | null;
   instagram: string | null;
   website: string | null;
+  builder_center?: string | null;
   role: string;
   joined_at: string;
   /** jsonb do banco; use parseCerts() para ler */
@@ -34,6 +35,8 @@ export interface MyWallProfile {
   github: string;
   instagram: string;
   website: string;
+  /** Perfil no AWS Builder Center (https://builder.aws.com/...) */
+  builder_center: string;
   /** Receber comunicados por e-mail dos grupos de que participa */
   email_news: boolean;
   /** Certificações AWS (catálogo em data/awsCerts.ts) com o link da credencial */
@@ -59,7 +62,7 @@ export async function fetchProgramWall() {
 export async function fetchMyWallProfile(userId: string): Promise<MyWallProfile> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('full_name, avatar_url, headline, bio, linkedin, github, instagram, website, email_news, certifications')
+    .select('full_name, avatar_url, headline, bio, linkedin, github, instagram, website, builder_center, email_news, certifications')
     .eq('id', userId)
     .single();
   if (error) throw error;
@@ -72,6 +75,7 @@ export async function fetchMyWallProfile(userId: string): Promise<MyWallProfile>
     github: data.github ?? '',
     instagram: data.instagram ?? '',
     website: data.website ?? '',
+    builder_center: data.builder_center ?? '',
     email_news: data.email_news ?? true,
     certifications: parseCerts(data.certifications),
   };
@@ -119,6 +123,7 @@ export async function saveMyWallProfile(userId: string, p: MyWallProfile) {
       github: url(p.github),
       instagram: instagramUrl(p.instagram),
       website: url(p.website),
+      builder_center: url(p.builder_center),
       email_news: p.email_news,
       certifications: cleanCerts(p.certifications),
     })

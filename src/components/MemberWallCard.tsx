@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { FontAwesomeIcon, faGithub, faInstagram, faLinkedinIn } from '../lib/brandIcons';
-import { Award, Globe, Users } from 'lucide-react';
+import { Award, Globe, Hammer, Users } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Cell, SnapBox, type R } from './grid/Grid';
 import { useI18n } from '../i18n/context';
@@ -99,6 +99,7 @@ const MemberWallCard = ({ member, index, reveal }: { member: WallMember; index: 
     { href: safeUrl(member.github), label: 'GitHub', icon: <FontAwesomeIcon icon={faGithub} /> },
     { href: safeUrl(member.instagram), label: 'Instagram', icon: <FontAwesomeIcon icon={faInstagram} /> },
     { href: safeUrl(member.website), label: 'Site', icon: <Globe size={15} /> },
+    { href: safeUrl(member.builder_center), label: 'AWS Builder Center', icon: <Hammer size={15} /> },
   ].filter((l): l is typeof l & { href: string } => !!l.href);
   const spans = WALL_SPANS.map((cols) => socialSpans(links.length, cols));
 

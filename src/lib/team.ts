@@ -39,6 +39,7 @@ export interface TeamProfile {
   github: string | null;
   instagram: string | null;
   website: string | null;
+  builder_center?: string | null;
   certifications: unknown;
 }
 
@@ -74,7 +75,8 @@ export const toMember = (row: TeamRow, profile?: TeamProfile): TeamMember => {
     github: safeUrl(filled(profile?.github) ?? row.github),
     instagram: safeUrl(profile?.instagram),
     website: safeUrl(profile?.website),
-    builderCenter: safeUrl(row.builder_center),
+    // Builder Center: o do perfil (a pessoa edita) vale mais que o digitado na Equipe
+    builderCenter: safeUrl(filled(profile?.builder_center) ?? row.builder_center),
   };
 };
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Award, Globe, Loader2, Mail, Megaphone, Plus, Save, Trash2, User } from 'lucide-react';
+import { Award, Globe, Hammer, Loader2, Mail, Megaphone, Plus, Save, Trash2, User } from 'lucide-react';
 import { FontAwesomeIcon, faGithub, faInstagram, faLinkedinIn } from '../lib/brandIcons';
 import { Cell, SnapBox } from './grid/Grid';
 import { useI18n } from '../i18n/context';
@@ -54,6 +54,12 @@ const ProfileEditor = ({ userId, email, onSaved }: { userId: string; email: stri
       toast.error(p.certsUrlInvalid);
       return;
     }
+    // Builder Center: só endereços do builder.aws.com (completa "https://" se colou sem)
+    const bc = form.builder_center.trim();
+    if (bc && !/^(https:\/\/)?([a-z0-9-]+\.)*builder\.aws\.com\//i.test(bc)) {
+      toast.error(p.builderCenterInvalid);
+      return;
+    }
     setSaving(true);
     try {
       const next = { ...form, full_name: form.full_name.trim() };
@@ -77,7 +83,7 @@ const ProfileEditor = ({ userId, email, onSaved }: { userId: string; email: stri
   const preview = avatarFile ? URL.createObjectURL(avatarFile) : form.avatar_url;
   const setCert = (i: number, patch: Partial<Cert>) => set('certifications', form.certifications.map((c, j) => (j === i ? { ...c, ...patch } : c)));
   const chosen = new Set(form.certifications.map((c) => c.id).filter(Boolean));
-  const input = (key: 'headline' | 'linkedin' | 'github' | 'instagram' | 'website', label: React.ReactNode, placeholder?: string) => (
+  const input = (key: 'headline' | 'linkedin' | 'github' | 'instagram' | 'website' | 'builder_center', label: React.ReactNode, placeholder?: string) => (
     <div>
       <label htmlFor={`profile-${key}`} className="field-label">{label}</label>
       <input id={`profile-${key}`} type="text" value={form[key]} placeholder={placeholder} onChange={(e) => set(key, e.target.value)} maxLength={key === 'headline' ? 80 : 300} className="field" />
@@ -129,6 +135,7 @@ const ProfileEditor = ({ userId, email, onSaved }: { userId: string; email: stri
               {input('github', <><FontAwesomeIcon icon={faGithub} /> GitHub</>, 'https://github.com/…')}
               {input('instagram', <><FontAwesomeIcon icon={faInstagram} /> Instagram</>, p.wallInstagramPh)}
               {input('website', <><Globe size={12} /> {p.wallWebsite}</>, 'https://…')}
+              <div className="md:col-span-2">{input('builder_center', <><Hammer size={12} /> AWS Builder Center</>, 'https://builder.aws.com/community/@usuario')}</div>
 
               {/* Certificações AWS: escolhe na lista (a badge aparece ao lado) e cola o link da credencial */}
               {(
