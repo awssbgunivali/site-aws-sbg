@@ -16,6 +16,7 @@ const Grupos = lazy(() => import('./pages/Grupos'));
 const NovoGrupo = lazy(() => import('./pages/NovoGrupo'));
 const Sobre = lazy(() => import('./pages/Sobre'));
 const Equipe = lazy(() => import('./pages/Equipe'));
+const Links = lazy(() => import('./pages/Links'));
 const Eventos = lazy(() => import('./pages/Eventos'));
 const Galeria = lazy(() => import('./pages/Galeria'));
 const Auth = lazy(() => import('./pages/Auth'));
@@ -45,6 +46,7 @@ const groupRoutes = (
     <Route path="galeria" element={<Galeria />} />
     <Route path="agenda" element={<OldAgenda />} />
     <Route path="membros" element={<Membros />} />
+    <Route path="links" element={<Links />} />
     <Route path="dashboard" element={<Dashboard />} />
     <Route path="*" element={<NotFound />} />
   </>

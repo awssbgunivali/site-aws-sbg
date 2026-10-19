@@ -4,6 +4,20 @@ import { useI18n, type Lang } from './context';
 // configurações do grupo (Dashboard). Marcadores como {group} são trocados por quem usa o texto.
 
 const pt = {
+  links: {
+    docTitle: 'Links · {group}',
+    tagline: 'Eventos, materiais e comunidade num lugar só.',
+    opensIn: 'Abre em {time}',
+    opensAt: 'Abre {date}',
+    closesIn: 'Fecha em {time}',
+    soon: 'Em breve',
+    empty: 'Nenhum link no ar agora. Volte mais tarde!',
+    error: 'Não foi possível carregar os links.',
+    retry: 'Tentar de novo',
+    visitSite: 'Visitar o site',
+    heroAlt: 'A comunidade {group} reunida',
+    others: 'Links',
+  },
   landing: {
     eyebrow: 'AWS Student Builder Groups',
     title: 'Escolha o seu grupo',
@@ -330,6 +344,20 @@ const pt = {
 export type GroupsText = typeof pt;
 
 const en: GroupsText = {
+  links: {
+    docTitle: 'Links · {group}',
+    tagline: 'Events, resources and community in one place.',
+    opensIn: 'Opens in {time}',
+    opensAt: 'Opens {date}',
+    closesIn: 'Closes in {time}',
+    soon: 'Coming soon',
+    empty: 'No links live right now. Check back later!',
+    error: 'Could not load the links.',
+    retry: 'Try again',
+    visitSite: 'Visit the site',
+    heroAlt: 'The {group} community together',
+    others: 'Links',
+  },
   landing: {
     eyebrow: 'AWS Student Builder Groups',
     title: 'Pick your group',
@@ -654,6 +682,20 @@ const en: GroupsText = {
 };
 
 const es: GroupsText = {
+  links: {
+    docTitle: 'Links · {group}',
+    tagline: 'Eventos, materiales y comunidad en un solo lugar.',
+    opensIn: 'Abre en {time}',
+    opensAt: 'Abre {date}',
+    closesIn: 'Cierra en {time}',
+    soon: 'Próximamente',
+    empty: 'No hay links activos ahora. ¡Vuelve más tarde!',
+    error: 'No se pudieron cargar los links.',
+    retry: 'Reintentar',
+    visitSite: 'Visitar el sitio',
+    heroAlt: 'La comunidad {group} reunida',
+    others: 'Links',
+  },
   landing: {
     eyebrow: 'AWS Student Builder Groups',
     title: 'Elige tu grupo',
