@@ -7,6 +7,9 @@
 **Uma plataforma, vários grupos.** Cada AWS Student Builder Group tem o próprio site (sobre, equipe, eventos,
 galeria, apoiadores e membros) e o líder configura tudo por um painel, sem mexer em código.
 
+> **Projeto da comunidade, não oficial.** Este projeto é feito por estudantes e voluntários da comunidade AWS Student Builder Groups. Não é um produto oficial da AWS, nem é mantido ou endossado pela Amazon Web Services. AWS e Amazon Web Services são marcas da Amazon.com, Inc. ou de suas afiliadas.
+
+
 </div>
 
 ---

@@ -29,7 +29,7 @@ const pt = {
   program: {
     nav: { program: 'O programa', groups: 'Grupos', events: 'Eventos', gallery: 'Galeria', members: 'Membros' },
     hero: {
-      eyebrow: 'Programa global da AWS',
+      eyebrow: 'Programa da comunidade de estudantes da AWS',
       title: 'AWS Student\nBuilder Groups',
       tagline: 'Comunidades lideradas por estudantes que aprendem e constroem em nuvem, IA e desenvolvimento, em universidades do mundo todo.',
       cta: 'Encontrar meu grupo',
@@ -40,7 +40,7 @@ const pt = {
       eyebrow: 'Como participar',
       title: 'Quatro passos para começar',
       items: [
-        { title: 'Crie seu AWS Builder ID', desc: 'É gratuito e dá acesso ao AWS Builder Center, a casa global dos student builders.' },
+        { title: 'Crie seu AWS Builder ID', desc: 'É gratuito e dá acesso ao AWS Builder Center, onde estudantes e builders do mundo todo se conectam.' },
         { title: 'Escolha o seu grupo', desc: 'Encontre o grupo da sua universidade e entre para a comunidade.' },
         { title: 'Participe dos eventos', desc: 'Workshops e meetups, presenciais e online, organizados pelos grupos.' },
         { title: 'Construa e compartilhe', desc: 'Publique o que aprendeu, ganhe badges e desbloqueie recompensas.' },
@@ -57,7 +57,7 @@ const pt = {
     factPlace: 'Onde',
     factSince: 'Desde',
     more: 'Conhecer o grupo',
-    program: 'Conhecer o programa global',
+    program: 'Conhecer o programa',
     empty: 'A apresentação do grupo ainda não foi escrita.',
   },
   join: {
@@ -369,7 +369,7 @@ const en: GroupsText = {
   program: {
     nav: { program: 'The program', groups: 'Groups', events: 'Events', gallery: 'Gallery', members: 'Members' },
     hero: {
-      eyebrow: 'Global AWS program',
+      eyebrow: 'AWS student community program',
       title: 'AWS Student\nBuilder Groups',
       tagline: 'Student-led communities learning and building on cloud, AI and development, at universities around the world.',
       cta: 'Find my group',
@@ -380,7 +380,7 @@ const en: GroupsText = {
       eyebrow: 'How to join',
       title: 'Four steps to get started',
       items: [
-        { title: 'Create your AWS Builder ID', desc: 'It is free and gives you access to AWS Builder Center, the global home of student builders.' },
+        { title: 'Create your AWS Builder ID', desc: 'It is free and gives you access to AWS Builder Center, where students and builders around the world connect.' },
         { title: 'Pick your group', desc: 'Find the group at your university and join the community.' },
         { title: 'Join the events', desc: 'Workshops and meetups, in person and online, run by the groups.' },
         { title: 'Build and share', desc: 'Publish what you learned, earn badges and unlock rewards.' },
@@ -397,7 +397,7 @@ const en: GroupsText = {
     factPlace: 'Where',
     factSince: 'Since',
     more: 'About the group',
-    program: 'About the global program',
+    program: 'About the program',
     empty: 'The group introduction has not been written yet.',
   },
   join: {
@@ -707,7 +707,7 @@ const es: GroupsText = {
   program: {
     nav: { program: 'El programa', groups: 'Grupos', events: 'Eventos', gallery: 'Galería', members: 'Miembros' },
     hero: {
-      eyebrow: 'Programa global de AWS',
+      eyebrow: 'Programa de la comunidad de estudiantes de AWS',
       title: 'AWS Student\nBuilder Groups',
       tagline: 'Comunidades lideradas por estudiantes que aprenden y construyen en la nube, IA y desarrollo, en universidades de todo el mundo.',
       cta: 'Encontrar mi grupo',
@@ -718,7 +718,7 @@ const es: GroupsText = {
       eyebrow: 'Cómo participar',
       title: 'Cuatro pasos para empezar',
       items: [
-        { title: 'Crea tu AWS Builder ID', desc: 'Es gratis y da acceso a AWS Builder Center, la casa global de los student builders.' },
+        { title: 'Crea tu AWS Builder ID', desc: 'Es gratis y da acceso a AWS Builder Center, donde estudiantes y builders de todo el mundo se conectan.' },
         { title: 'Elige tu grupo', desc: 'Encuentra el grupo de tu universidad y únete a la comunidad.' },
         { title: 'Participa en los eventos', desc: 'Talleres y meetups, presenciales y en línea, organizados por los grupos.' },
         { title: 'Construye y comparte', desc: 'Publica lo que aprendiste, gana badges y desbloquea recompensas.' },
@@ -735,7 +735,7 @@ const es: GroupsText = {
     factPlace: 'Dónde',
     factSince: 'Desde',
     more: 'Conocer el grupo',
-    program: 'Conocer el programa global',
+    program: 'Conocer el programa',
     empty: 'La presentación del grupo aún no fue escrita.',
   },
   join: {

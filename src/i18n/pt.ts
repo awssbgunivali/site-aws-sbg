@@ -25,7 +25,7 @@ export const pt = {
   footer: {
     program: 'O Programa',
     faq: 'FAQ',
-    disclaimer: '{group} é um programa educacional não gerenciado diretamente pela Amazon Web Services, mas apoiado por ela.',
+    disclaimer: '{group} é uma comunidade de estudantes. Este site foi feito pela comunidade e não é um site oficial da AWS, nem é mantido ou endossado pela Amazon Web Services. AWS e Amazon Web Services são marcas da Amazon.com, Inc. ou de suas afiliadas.',
     rights: 'Todos os direitos reservados.',
   },
 
@@ -52,11 +52,11 @@ export const pt = {
     whatP2: 'O programa nasceu em 2023 como AWS Cloud Clubs e, em 30 de abril de 2026, passou a se chamar AWS Student Builder Groups, um nome que reflete o que os estudantes realmente constroem hoje: nuvem, inteligência artificial, machine learning e desenvolvimento full-stack.',
     whatP3: 'Cada grupo é conduzido por um Student Builder Group Leader, que durante um mandato de 12 meses organiza eventos, workshops e projetos para aproximar a comunidade do ecossistema AWS. Em {short}, esse é o nosso papel.',
 
-    whatCta: 'Conhecer o programa global',
+    whatCta: 'Conhecer o programa',
 
     statsEyebrow: 'Em números',
-    statsTitle: 'Uma comunidade global',
-    statsNote: 'Números do programa AWS Student Builder Groups no mundo.',
+    statsTitle: 'Uma comunidade de estudantes pelo mundo',
+    statsNote: 'Números aproximados da comunidade AWS Student Builder Groups, conforme divulgados pela AWS. Podem mudar.',
     stats: [
       { value: 2023, prefix: '', suffix: '', label: 'Ano de lançamento, como AWS Cloud Clubs' },
       { value: 600, prefix: '', suffix: '+', label: 'Faculdades e universidades' },
@@ -80,7 +80,7 @@ export const pt = {
     pillarsEyebrow: 'Pilares',
     pillarsTitle: 'Os quatro pilares do Grupo',
     pillars: [
-      { title: 'Educação', desc: 'Programa oficial da AWS com foco em aprendizado prático.' },
+      { title: 'Educação', desc: 'Comunidade de estudantes com foco em aprendizado prático.' },
       { title: 'Networking', desc: 'Faça parte de uma comunidade presente em 63 países.' },
       { title: 'Projetos', desc: 'Construa arquiteturas reais e prepare-se para o mercado.' },
       { title: 'Carreira', desc: 'Eventos técnicos, mentorias e conexão com especialistas.' },
@@ -168,7 +168,7 @@ export const pt = {
     socials: {
       instagram: 'Bastidores, destaques dos eventos e histórias da comunidade.',
       linkedin: 'Novidades, conquistas dos membros e oportunidades de carreira.',
-      meetup: 'Nossa agenda oficial de eventos, workshops e meetups presenciais.',
+      meetup: 'Nossa agenda de eventos, workshops e meetups presenciais.',
       youtube: 'Gravações de workshops, palestras e demos.',
       whatsapp: 'Grupo da comunidade para avisos e conversas do dia a dia.',
       github: 'Projetos open-source, guias de contribuição e repositórios do grupo.',
@@ -203,12 +203,12 @@ export const pt = {
     faqTitle: 'Perguntas frequentes',
     faqSubtitle: 'Tire suas dúvidas sobre o AWS Student Builder Group.',
     faq: [
-      { q: 'O que é o AWS Student Builder Group?', a: 'É um programa da AWS de comunidades lideradas por estudantes do ensino superior. Os grupos exploram nuvem, IA, machine learning e desenvolvimento com eventos, projetos práticos e preparação para certificações.' },
+      { q: 'O que é o AWS Student Builder Group?', a: 'É uma comunidade de estudantes do ensino superior, ligada ao programa AWS Student Builder Groups e conduzida por estudantes voluntários. Os grupos exploram nuvem, IA, machine learning e desenvolvimento com eventos, projetos práticos e preparação para certificações.' },
       { q: 'Qual a diferença para os AWS Cloud Clubs?', a: 'É o mesmo programa. Os AWS Cloud Clubs, lançados em 2023, passaram a se chamar AWS Student Builder Groups em 30 de abril de 2026. Os antigos Captains agora são Student Builder Group Leaders.' },
       { q: 'Quem pode participar?', a: 'Estudantes a partir de 18 anos matriculados no ensino superior, de qualquer curso ou período. Não é preciso ser da área de computação.' },
       { q: 'É preciso pagar para participar?', a: 'Não. A participação no grupo e nos eventos é gratuita.' },
       { q: 'Preciso ter conhecimento prévio de AWS?', a: 'Não. Os conteúdos vão do básico ao avançado, e os encontros são pensados também para quem está dando os primeiros passos.' },
-      { q: 'Dá para ganhar créditos ou voucher de certificação?', a: 'Sim, pelo Student Rewards do AWS Builder Center: estudantes verificados ganham 12 meses de Skill Builder premium, US$ 10 em créditos com 7 badges, US$ 20 com 14 e um voucher de certificação Foundational com 21 badges.' },
+      { q: 'Dá para ganhar créditos ou voucher de certificação?', a: 'Sim, pelo Student Rewards do AWS Builder Center (condições definidas pela AWS e sujeitas a mudança): estudantes verificados ganham 12 meses de Skill Builder premium, US$ 10 em créditos com 7 badges, US$ 20 com 14 e um voucher de certificação Foundational com 21 badges.' },
     ],
   },
 
