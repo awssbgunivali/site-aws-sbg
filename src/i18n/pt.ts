@@ -15,7 +15,7 @@ export const pt = {
     participate: 'Participar',
     profile: 'Perfil',
     dashboard: 'Dashboard',
-    studio: 'Estúdio',
+    studio: 'Studio',
     logout: 'Sair',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',

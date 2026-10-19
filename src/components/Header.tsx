@@ -47,7 +47,7 @@ const Header: React.FC = () => {
   const [user, setUser] = useState<{ id: string } | null>(null);
   const [userName, setUserName] = useState<string>('');
   const { avatarUrl, role: myRole, platformAdmin } = useMyProfile();
-  // Quem é líder ou core team de ALGUM grupo (qualquer um) pode usar o Estúdio; guarda de quem é a resposta
+  // Quem é líder ou core team de ALGUM grupo (qualquer um, com cargo de verdade) pode usar o Studio; guarda de quem é a resposta
   const [studioFor, setStudioFor] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false); // Menu do usuário
   const [isLangOpen, setIsLangOpen] = useState(false);
@@ -80,7 +80,7 @@ const Header: React.FC = () => {
     if (!user || !STUDIO_URL) return undefined;
     let alive = true;
     import('../lib/supabase').then(({ supabase }) => {
-      supabase.rpc('is_any_group_staff').then(({ data }) => { if (alive) setStudioFor(data === true ? user.id : null); });
+      supabase.rpc('has_group_staff_role').then(({ data }) => { if (alive) setStudioFor(data === true ? user.id : null); });
     });
     return () => { alive = false; };
   }, [user]);
@@ -244,7 +244,7 @@ const Header: React.FC = () => {
                         <LayoutDashboard size={16} className="text-primary" /> {t.nav.dashboard}
                       </Link>
                     )}
-                    {/* Estúdio: só para quem está logado e é líder ou core team de algum grupo (o banco confere de novo lá) */}
+                    {/* Studio: só para quem está logado e é líder ou core team de algum grupo (o banco confere de novo lá) */}
                     {STUDIO_URL && user && studioFor === user.id && (
                       <a
                         href={group && isStaff(myRole) ? `${STUDIO_URL}/?grupo=${encodeURIComponent(group.slug)}` : STUDIO_URL}

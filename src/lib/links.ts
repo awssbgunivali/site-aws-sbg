@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 
 // Página de links do grupo: o banco (get_public_links) já filtra o que está no ar e esconde a URL dos links
-// agendados. Gerenciados no Estúdio (repositório studio-aws-sbg). Tabelas em supabase-aws-sbg (…_studio.sql).
+// agendados. Gerenciados no Studio (repositório studio-aws-sbg). Tabelas em supabase-aws-sbg (…_studio.sql).
 export interface PublicLink {
   id: string;
   title: string;

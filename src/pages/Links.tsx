@@ -141,7 +141,7 @@ function useCenteredRows(contentRef: RefObject<HTMLDivElement | null>) {
 // Agregador de links do grupo (/<grupo>/links, ou /links no domínio do grupo). O que aparece e quando é
 // decidido no banco; aqui só buscamos de novo quando algum link abre ou fecha. No computador, nome
 // e foto ficam à esquerda e os links à direita, tudo centralizado na altura da tela e sempre em
-// células inteiras da grade. Foto de fundo e foto abaixo do nome vêm de link_page (Estúdio → Links).
+// células inteiras da grade. Foto de fundo e foto abaixo do nome vêm de link_page (Studio → Links).
 const Links = () => {
   const { lang } = useI18n();
   const l = useGroupsText().links;

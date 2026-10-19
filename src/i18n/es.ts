@@ -15,7 +15,7 @@ export const es: Dict = {
     participate: 'Participar',
     profile: 'Perfil',
     dashboard: 'Panel',
-    studio: 'Estudio',
+    studio: 'Studio',
     logout: 'Salir',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
