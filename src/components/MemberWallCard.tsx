@@ -91,7 +91,10 @@ const GroupBadges = ({ name, groups }: { name: string; groups: NonNullable<WallM
 const MemberWallCard = ({ member, index, reveal }: { member: WallMember; index: number; reveal?: number }) => {
   const { t } = useI18n();
   const role = asRole(member.role);
-  const avatar = safeUrl(member.avatar_url);
+  const [broken, setBroken] = useState<string | null>(null);
+  const found = safeUrl(member.avatar_url);
+  // Foto que não carrega (arquivo apagado) cai na inicial do nome
+  const avatar = found && broken !== found ? found : undefined;
   const certs = parseCerts(member.certifications);
   // Links digitados pelo próprio membro: só http(s) chega ao href
   const links = [
@@ -107,7 +110,7 @@ const MemberWallCard = ({ member, index, reveal }: { member: WallMember; index: 
     <Cell {...wallPosition(index)} panel reveal={reveal} className="group">
       <div className="relative aspect-square overflow-hidden">
         {avatar ? (
-          <img src={avatar} alt={member.full_name} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <img src={avatar} alt={member.full_name} loading="lazy" onError={() => setBroken(avatar)} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
         ) : (
           <div aria-hidden="true" className={`absolute inset-0 ${FALLBACK[index % FALLBACK.length]} text-ink flex items-center justify-center display-xl`}>
             {initials(member.full_name)}
