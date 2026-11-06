@@ -2,7 +2,7 @@ import { brandUrl } from '../lib/brand';
 
 // Ícone do programa (chip pixelado). O desenho NÃO fica no repositório: vem do bucket público "brand" do Supabase
 // (site/sbg-icon.svg, ver docs/FONTES.md) e é usado como máscara, então a cor continua vindo do texto (text-*).
-// Sem o arquivo no bucket, aparece só um quadrado na cor do texto.
+// Sem o arquivo no bucket, o ícone simplesmente não aparece (a máscara não carrega).
 const SbgIcon = ({ className = 'w-8 h-8' }: { className?: string }) => {
   const url = brandUrl('site/sbg-icon.svg');
   const mask = url

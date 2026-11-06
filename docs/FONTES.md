@@ -7,7 +7,7 @@ AWS Builder Center e logos da AWS. Esses arquivos pertencem à Amazon e **não f
 
 O site funciona normalmente: usa **Inter** e **IBM Plex Mono** (fontes abertas, carregadas do Google Fonts) e os
 ícones desenhados em pixel art do próprio código (`PixelIcon`). O chip do programa e os favicons só aparecem depois
-de você enviar os arquivos ao bucket (veja abaixo); antes disso, saem um quadrado e o favicon padrão do navegador.
+de você enviar os arquivos ao bucket (veja abaixo); antes disso, o chip não aparece e o favicon fica o padrão do navegador.
 
 ## Com os arquivos (se você tem direito de usar)
 
