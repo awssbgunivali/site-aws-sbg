@@ -166,7 +166,7 @@ const pt = {
   },
   domain: {
     action: 'Domínio próprio',
-    prompt: 'Domínio próprio do grupo {group} (ex.: univali.meusite.org). Vazio remove:',
+    prompt: 'Domínio próprio do grupo {group} (ex.: meugrupo.meusite.org). Vazio remove:',
     saved: 'Domínio salvo. Aponte o DNS desse domínio para o site.',
   },
   staffLinks: {
@@ -506,7 +506,7 @@ const en: GroupsText = {
   },
   domain: {
     action: 'Custom domain',
-    prompt: 'Custom domain for {group} (e.g. univali.mysite.org). Empty removes it:',
+    prompt: 'Custom domain for {group} (e.g. mygroup.mysite.org). Empty removes it:',
     saved: 'Domain saved. Point this domain’s DNS to the site.',
   },
   staffLinks: {
@@ -844,7 +844,7 @@ const es: GroupsText = {
   },
   domain: {
     action: 'Dominio propio',
-    prompt: 'Dominio propio de {group} (ej.: univali.misitio.org). Vacío lo quita:',
+    prompt: 'Dominio propio de {group} (ej.: migrupo.misitio.org). Vacío lo quita:',
     saved: 'Dominio guardado. Apunta el DNS de ese dominio al sitio.',
   },
   staffLinks: {

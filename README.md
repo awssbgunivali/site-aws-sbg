@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="public/sbg-icon.svg" alt="AWS Student Builder Groups" width="72" />
-
 # Site · AWS Student Builder Groups
 
 **Uma plataforma, vários grupos.** Cada AWS Student Builder Group tem o próprio site (sobre, equipe, eventos,
@@ -94,6 +92,11 @@ Site estático (Vite). Guia para S3 + CloudFront em [`docs/DEPLOY-AWS.md`](docs/
 todos os grupos e a prévia de link de cada grupo (título, descrição e logo ao compartilhar no WhatsApp/LinkedIn);
 preencha `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` nas `vars` do `wrangler.jsonc`. Em qualquer um, o servidor precisa devolver o `index.html` para rotas
 desconhecidas (SPA). No Supabase, adicione a URL do site em Authentication > URL Configuration > Redirect URLs.
+
+## Créditos
+
+Os ícones de redes sociais vêm do [Font Awesome Free](https://fontawesome.com) (Brands), licença
+[CC BY 4.0](https://fontawesome.com/license/free).
 
 ## Marca e licença
 

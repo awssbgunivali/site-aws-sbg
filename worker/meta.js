@@ -4,7 +4,7 @@
 const PLATFORM_PAGES = new Set(['grupos', 'eventos', 'galeria', 'membros', 'login', 'perfil', 'admin', 'assets', 'fonts', 'sponsors']);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-/** "/univali/eventos" -> "univali"; páginas da plataforma e arquivos -> null */
+/** "/meugrupo/eventos" -> "meugrupo"; páginas da plataforma e arquivos -> null */
 export function groupSlugFromPath(pathname) {
   const first = pathname.split('/')[1] ?? '';
   if (!first || PLATFORM_PAGES.has(first) || first.includes('.') || !SLUG.test(first)) return null;
