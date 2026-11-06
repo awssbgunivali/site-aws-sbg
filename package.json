@@ -47,5 +47,9 @@
     "vitest": "^5.0.3"
   },
   "description": "Plataforma de sites para grupos AWS Student Builder Groups: cada grupo tem equipe, eventos, galeria, apoiadores e membros, e o líder configura tudo pelo painel.",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awssbgunivali/site-aws-sbg.git"
+  }
 }
