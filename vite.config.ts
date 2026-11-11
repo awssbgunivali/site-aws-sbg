@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
   const name = env.VITE_PLATFORM_NAME?.trim() || 'AWS Student Builder Groups'
   const region = env.VITE_PLATFORM_REGION?.trim() ?? ''
   // Os ícones do site (favicon etc.) ficam no bucket "brand" do Supabase, não no repositório
-  const brand = env.VITE_SUPABASE_URL ? `${env.VITE_SUPABASE_URL.replace(/\/$/, '')}/storage/v1/object/public/brand` : ''
+  const brand = env.VITE_SUPABASE_URL?.trim() ? `${env.VITE_SUPABASE_URL.trim().replace(/\/$/, '')}/storage/v1/object/public/brand` : ''
   const fullName = (region ? `${name} ${region}` : name).replace(/[<>"&]/g, '')
 
   return {
