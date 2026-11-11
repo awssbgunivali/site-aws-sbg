@@ -47,6 +47,9 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  /* A célula da grade é clientWidth/colunas: se a barra de rolagem aparece e some, a célula muda,
+     a altura da página muda, a barra aparece/some de novo... e a página vibra. Reservar o espaço quebra o ciclo. */
+  scrollbar-gutter: stable;
 }
 /* Telas grandes: células de ~70-80px pedem texto um pouco maior */
 @media (min-width: 1600px) {
