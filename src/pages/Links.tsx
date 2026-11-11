@@ -122,8 +122,12 @@ function useCenteredRows(contentRef: RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     const el = contentRef.current;
     if (!el) return;
+    // No celular a barra do navegador esconde/mostra ao rolar e muda innerHeight: usar a maior altura
+    // (e nunca encolher) evita refazer o espaçamento a cada rolagem, o que fazia a página tremer.
+    let tallest = 0;
     const fit = () => {
-      const screen = Math.floor(window.innerHeight / cell);
+      tallest = Math.max(tallest, window.innerHeight);
+      const screen = Math.floor(tallest / cell);
       const content = Math.round(el.offsetHeight / cell);
       const pt = Math.max(1, Math.floor((screen - content) / 2));
       setRows({ pt, pb: Math.max(1, screen - content - pt) });
@@ -204,7 +208,8 @@ const Links = () => {
         backgroundImage: `${lines}, linear-gradient(rgb(22 29 38 / 0.82), rgb(22 29 38 / 0.82)), ${cssUrl(background)}`,
         backgroundSize: 'var(--cell) var(--cell), var(--cell) var(--cell), cover, cover',
         backgroundPosition: '0 0, 0 0, center, center',
-        backgroundAttachment: 'scroll, scroll, fixed, fixed',
+        // 'fixed' treme/dá zoom no celular (iOS ignora, Android redesenha a cada rolagem)
+        backgroundAttachment: 'scroll',
       }
     : { backgroundColor: INK, backgroundImage: lines, backgroundSize: 'var(--cell) var(--cell)' };
 
