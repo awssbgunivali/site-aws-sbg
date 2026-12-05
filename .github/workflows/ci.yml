@@ -46,7 +46,7 @@ jobs:
           VITE_PLATFORM_REGION: ${{ vars.VITE_PLATFORM_REGION }}
 
       - name: Guardar o build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
